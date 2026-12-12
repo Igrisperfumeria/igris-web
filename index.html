@@ -2386,6 +2386,122 @@
     .decants-hero h2 { font-size: 28px; }
     .decants-view { padding: 20px 14px 50px; }
   }
+
+  /* Banner compacto de Decants en el Inicio */
+  .home-decants-banner {
+    max-width: 1220px;
+    margin: 18px auto 6px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #16382b 0%, #204b3b 62%, #4e151a 100%);
+    border: 1.5px solid var(--gold);
+    color: #fff8eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    box-shadow: 0 8px 22px rgba(22,56,43,.14);
+  }
+  .home-decants-copy {
+    flex: 1 1 320px;
+  }
+  .home-decants-eyebrow {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--xmas-gold-bright, #e8c77b);
+    margin-bottom: 4px;
+  }
+  .home-decants-banner h3 {
+    margin: 0 0 4px;
+    font-family: 'Cormorant', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.15;
+  }
+  .home-decants-banner p {
+    margin: 0;
+    font-size: 13.5px;
+    color: #f3e8d4;
+    line-height: 1.45;
+  }
+  .home-decants-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e8c77b 0%, #c9a35a 100%);
+    color: #24150c;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid #fae6b5;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(0,0,0,.25);
+  }
+  .home-decants-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0,0,0,.35);
+  }
+  @media (max-width: 760px) {
+    .home-decants-banner { margin: 14px 12px 6px; padding: 18px 16px; }
+    .home-decants-banner h3 { font-size: 22px; }
+  }
+
+  /* Caja sutil de recomendación de Decant dentro de la ficha del frasco entero */
+  .pv-decant-box {
+    display: none;
+    margin-top: 18px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: #fdf9f0;
+    border: 1px solid rgba(201,163,90,.65);
+    max-width: 460px;
+  }
+  .pv-decant-box.show {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pv-decant-text {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink);
+    flex: 1 1 200px;
+  }
+  .pv-decant-text strong {
+    display: block;
+    color: #16382b;
+    font-size: 13.5px;
+    margin-bottom: 2px;
+  }
+  .pv-decant-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--gold-deep);
+    background: var(--panel);
+    color: var(--gold-deep);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .pv-decant-link:hover {
+    background: var(--gold-deep);
+    color: #fff;
+  }
 </style>
 
 <noscript><style>
@@ -2568,6 +2684,15 @@
   <div class="brand-grid" id="xmasDealsGrid"></div>
 </section>
 
+<section class="home-decants-banner" aria-label="Pack Descubrimiento de Decants">
+  <div class="home-decants-copy">
+    <span class="home-decants-eyebrow">✦ Pack Descubrimiento · 5 ml y 10 ml</span>
+    <h3>¿No querés comprar a ciegas?</h3>
+    <p>Probá 3 o más fragancias originales en tu piel antes de elegir tu frasco entero, combinando 5 ml y 10 ml al mejor precio.</p>
+  </div>
+  <a href="#decants" class="home-decants-cta">Ver Decants &rarr;</a>
+</section>
+
 <section class="brands-popular">
   <h3>Marcas Principales</h3>
   <div class="brands-scroll-wrap">
@@ -2625,6 +2750,10 @@
         </div>
         <button type="button" class="pv-cta" id="pvCta">Agregar al carrito</button>
       </div>
+      <div class="pv-decant-box" id="pvDecantBox">
+        <div class="pv-decant-text" id="pvDecantText"></div>
+        <a href="#decants" class="pv-decant-link" id="pvDecantLink">Ver en Decants &rarr;</a>
+      </div>
     </div>
   </div>
   <div class="pv-profile-row" id="pvFragranceProfile" style="display:none">
@@ -2666,8 +2795,8 @@
 </div><!-- /decantsView -->
 
 
-<script src="catalogo-01.js?v=20261211-decants"></script>
-<script src="catalogo-02.js?v=20261211-decants"></script>
+<script src="catalogo-01.js?v=20261211-decants-v2"></script>
+<script src="catalogo-02.js?v=20261211-decants-v2"></script>
 <script>
   /* =========================================================================
      GUÍA RÁPIDA — Marcas Populares y secciones por marca
@@ -3220,6 +3349,19 @@
     pvImgSlot.classList.toggle("agotado", sinStock);
     pvCtaEl.textContent = sinStock ? "Sin stock" : "Agregar al carrito";
     document.querySelector(".pv-qty-row .qty-stepper").style.display = sinStock ? "none" : "";
+
+    const pvDecantBox = document.getElementById("pvDecantBox");
+    const pvDecantText = document.getElementById("pvDecantText");
+    if (pvDecantBox && pvDecantText && typeof DECANTS_CATALOG !== "undefined") {
+      const decMatch = DECANTS_CATALOG.find(d => d.brand === product.brand && d.name === product.name);
+      if (decMatch) {
+        pvDecantText.innerHTML = `<strong>¿Preferís probarlo antes en tu piel?</strong>Disponible en decant desde ${pesoPrice(decMatch.p5)} (5 ml y 10 ml).`;
+        pvDecantBox.classList.add("show");
+      } else {
+        pvDecantBox.classList.remove("show");
+      }
+    }
+
     hideAllViews();
     document.title = `${product.name} (${product.brand}) | Igris Perfumería`;
     productView.style.display = "block";
