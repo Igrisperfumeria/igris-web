@@ -2141,6 +2141,251 @@
   .site-seo-footer .seo-links a {
     text-decoration: underline;
   }
+
+  /* ---------- VISTA DE DECANTS (Pack Descubrimiento) ---------- */
+  .decants-view {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+    animation: fadeSlideIn .4s ease;
+  }
+  .decants-hero {
+    background: linear-gradient(135deg, #16382b 0%, #234d3d 55%, #5c1015 100%);
+    color: #fff8eb;
+    border-radius: 18px;
+    border: 1.5px solid var(--gold);
+    padding: 28px 26px;
+    margin-bottom: 22px;
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(22,56,43,.16);
+  }
+  .decants-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--xmas-gold-bright, #e8c77b);
+    margin-bottom: 8px;
+  }
+  .decants-hero h2 {
+    margin: 0 0 8px;
+    font-family: 'Cormorant', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+  }
+  .decants-hero p {
+    margin: 0 auto;
+    max-width: 660px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #f3e8d4;
+  }
+  .decants-pack-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 30;
+    background: var(--panel);
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 8px 22px rgba(26,22,19,.08);
+  }
+  .decants-pack-bar.ready {
+    border-color: #21523f;
+    background: #f4faf6;
+  }
+  .decants-pack-info {
+    flex: 1 1 260px;
+  }
+  .decants-pack-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .decants-pack-bar.ready .decants-pack-title { color: #16382b; }
+  .decants-progress-track {
+    width: 100%;
+    max-width: 340px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line-soft);
+    overflow: hidden;
+  }
+  .decants-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-deep));
+    transition: width .25s ease;
+  }
+  .decants-pack-bar.ready .decants-progress-fill {
+    background: linear-gradient(90deg, #21523f, #2f7a5c);
+  }
+  .decants-pack-cta {
+    border: 1px solid var(--gold-deep);
+    background: var(--gold-deep);
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .decants-pack-cta:hover { transform: translateY(-1px); }
+
+  .decant-card {
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    animation: fadeSlideIn .4s ease both;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .decant-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(26,22,19,.12);
+    border-color: var(--gold-deep);
+  }
+  .decant-card .img-slot {
+    position: relative;
+    height: 190px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+  .decant-card .img-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 14px;
+  }
+  .decant-pill-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(22,56,43,.92);
+    color: #f7efe0;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(201,163,90,.65);
+  }
+  .decant-card .info {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .decant-brand-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    color: var(--muted);
+  }
+  .decant-card .name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    min-height: 36px;
+  }
+  .decant-size-toggle {
+    display: flex;
+    gap: 6px;
+    background: var(--line-soft);
+    padding: 3px;
+    border-radius: 999px;
+  }
+  .decant-size-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .decant-size-btn.active {
+    background: var(--panel);
+    color: var(--ink);
+    box-shadow: 0 2px 6px rgba(26,22,19,.12);
+  }
+  .decant-actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 4px;
+  }
+  .decant-add-btn {
+    flex: 1;
+    border: 1px solid var(--gold-deep);
+    background: var(--gold-deep);
+    color: #fff;
+    padding: 9px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .decant-add-btn:hover {
+    background: #8f6c30;
+    border-color: #8f6c30;
+  }
+  .decant-notes-link {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+  .decant-notes-link:hover { color: var(--ink); }
+
+  /* Aviso amable en el carrito para Pack Descubrimiento */
+  .cart-pack-notice {
+    display: none;
+    background: #fdf6e9;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #3a2b1c;
+  }
+  .cart-pack-notice.show { display: block; }
+  .cart-pack-notice a {
+    color: var(--gold-deep);
+    font-weight: 800;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  @media (max-width: 760px) {
+    .decants-hero h2 { font-size: 28px; }
+    .decants-view { padding: 20px 14px 50px; }
+  }
 </style>
 
 <noscript><style>
@@ -2231,6 +2476,7 @@
       <span class="amount" id="cartSubtotalList">$0</span>
     </div>
     <div class="cart-cuotas-note" id="cartCuotasNote"></div>
+    <div class="cart-pack-notice" id="cartPackNotice"></div>
     <a href="#" target="_blank" rel="noopener" class="cart-whatsapp-btn disabled" id="cartWhatsappBtn">
       <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.35.65 4.55 1.78 6.43L4 29l7.73-1.75a11.9 11.9 0 0 0 4.29.79h.01c6.62 0 12.02-5.4 12.02-12.02C28.05 8.4 22.65 3 16.02 3zm0 21.85h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.73.84.86-3.63-.24-.37a9.83 9.83 0 0 1-1.5-5.09c0-5.44 4.42-9.86 9.87-9.86a9.79 9.79 0 0 1 9.85 9.86c0 5.43-4.42 9.83-9.72 9.83zm5.4-7.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.66.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.24-.46-2.37-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.6-.9-2.18-.24-.58-.48-.5-.66-.5-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.09 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.4.24-.7.24-1.3.17-1.4-.07-.12-.27-.19-.57-.34z"/></svg>
       <span>Pedir por WhatsApp</span>
@@ -2241,6 +2487,7 @@
 <nav class="main-nav">
   <ul>
     <li><a href="#" class="active" id="navHomeLink">Árabes</a></li>
+    <li><a href="#decants" id="navDecantsLink">Decants (5 y 10 ml)</a></li>
     <li><a href="#ofertas" class="nav-xmas-link" id="navOffersLink">✦ Ofertas Navideñas</a></li>
   </ul>
 </nav>
@@ -2341,6 +2588,7 @@
   <div class="seo-links">
     <a href="https://wa.me/5491150218020" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://www.instagram.com/igris.perfumeria?stkn=bXdib2NudnpveDNq&amp;utm_source=qr" target="_blank" rel="noopener">Instagram @igris.perfumeria</a>
+    <a href="#decants">Decants (Pack Descubrimiento)</a>
     <a href="#ofertas">Ofertas Navideñas</a>
   </div>
 </footer>
@@ -2398,9 +2646,28 @@
   <h2 class="bv-title" id="bvTitle">Marca</h2>
   <div class="brand-grid bv-grid" id="bvGrid"></div>
 </div><!-- /brandView -->
+<div id="decantsView" class="decants-view" style="display:none">
+  <div class="pv-back-wrap">
+    <a href="#" id="dvBack" class="pv-back">&larr; Volver al inicio</a>
+  </div>
+  <div class="decants-hero">
+    <span class="decants-eyebrow">✦ Pack Descubrimiento IGRIS · 5 ml y 10 ml</span>
+    <h2>Probá tus próximas fragancias en piel</h2>
+    <p>Armá tu experiencia eligiendo <strong>3 o más decants</strong> (podés combinar 5 ml y 10 ml como quieras) para conocer distintas fragancias originales a un mejor precio. <em>Si ya sumaste un frasco entero a tu carrito, podés agregar desde 1 decant individual.</em></p>
+  </div>
+  <div class="decants-pack-bar" id="decantsPackBar">
+    <div class="decants-pack-info">
+      <div class="decants-pack-title" id="decantsPackTitle">Elegí 3 fragancias para armar tu Pack Descubrimiento</div>
+      <div class="decants-progress-track"><div class="decants-progress-fill" id="decantsProgressFill"></div></div>
+    </div>
+    <button type="button" class="decants-pack-cta" id="decantsOpenCartBtn">Ver mi pack en el carrito</button>
+  </div>
+  <div class="brand-grid" id="decantsGrid"></div>
+</div><!-- /decantsView -->
 
-<script src="catalogo-01.js?v=20261211-completo"></script>
-<script src="catalogo-02.js?v=20261211-completo"></script>
+
+<script src="catalogo-01.js?v=20261211-decants"></script>
+<script src="catalogo-02.js?v=20261211-decants"></script>
 <script>
   /* =========================================================================
      GUÍA RÁPIDA — Marcas Populares y secciones por marca
@@ -2908,10 +3175,12 @@
   let pvQtyValue = 1;
   let currentProductSlug = null;
 
+  const decantsView = document.getElementById("decantsView");
   function hideAllViews() {
     homeView.style.display = "none";
     productView.style.display = "none";
     brandView.style.display = "none";
+    if (decantsView) decantsView.style.display = "none";
   }
 
   function showProduct(slug) {
@@ -3024,14 +3293,116 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---- DECANTS (Pack Descubrimiento — 29 fragancias en 5 ml y 10 ml) ---- */
+  const DECANTS_RAW = [{"brand":"Afnan","name":"9am Dive","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Afnan","name":"9am Rosa Pour Femme","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Afnan","name":"9pm Night Out","p5":20000,"pc5":25599,"cu5":8533,"p10":33500,"pc10":42879,"cu10":14293},{"brand":"Afnan","name":"Supremacy Collector","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Afnan","name":"Turathi Blue EDP","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Al Haramain","name":"Al Haramain Aqua Dubai","p5":20000,"pc5":25599,"cu5":8533,"p10":33000,"pc10":42240,"cu10":14080},{"brand":"Al Wataniah","name":"Sabah Al Ward","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Armaf","name":"CDN Iconic","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Armaf","name":"CDN Mujer Rosa","p5":10500,"pc5":13440,"cu5":4480,"p10":17000,"pc10":21759,"cu10":7253},{"brand":"Armaf","name":"Odyssey Aqua","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Armaf","name":"Odyssey Mega","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Armaf","name":"Odyssey Sky Mandarine Elixir","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Bharara","name":"Bharara King","p5":20000,"pc5":25599,"cu5":8533,"p10":33500,"pc10":42879,"cu10":14293},{"brand":"Dumont","name":"Nitro Red","p5":9500,"pc5":12159,"cu5":4053,"p10":16000,"pc10":20481,"cu10":6827},{"brand":"Lattafa","name":"Asad Bourbon","p5":10500,"pc5":13440,"cu5":4480,"p10":18000,"pc10":23040,"cu10":7680},{"brand":"Lattafa","name":"His Confession Hombre","p5":10500,"pc5":13440,"cu5":4480,"p10":18000,"pc10":23040,"cu10":7680},{"brand":"Lattafa","name":"Qaed Al Fursan Negro","p5":7500,"pc5":9600,"cu5":3200,"p10":13000,"pc10":16641,"cu10":5547},{"brand":"Lattafa","name":"Qaed Al Fursan Untamed","p5":7500,"pc5":9600,"cu5":3200,"p10":13000,"pc10":16641,"cu10":5547},{"brand":"Lattafa","name":"Yara Rosa","p5":8500,"pc5":10881,"cu5":3627,"p10":14500,"pc10":18561,"cu10":6187},{"brand":"Maison Alhambra","name":"Philos Pura","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Maison Alhambra","name":"Sceptre Malachite","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Maison Alhambra","name":"Yeah Parfum","p5":7500,"pc5":9600,"cu5":3200,"p10":13000,"pc10":16641,"cu10":5547},{"brand":"Rasasi","name":"Hawas Black","p5":13000,"pc5":16641,"cu5":5547,"p10":22000,"pc10":28161,"cu10":9387},{"brand":"Rasasi","name":"Hawas Diva","p5":10500,"pc5":13440,"cu5":4480,"p10":18000,"pc10":23040,"cu10":7680},{"brand":"Rasasi","name":"Hawas Ice","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Rasasi","name":"Hawas Kobra","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Rasasi","name":"Hawas Malibu","p5":14500,"pc5":18561,"cu5":6187,"p10":23500,"pc10":30081,"cu10":10027},{"brand":"Rayhaan","name":"Rayhaan Azul","p5":12000,"pc5":15360,"cu5":5120,"p10":20500,"pc10":26241,"cu10":8747},{"brand":"Riffs","name":"Freeze","p5":12500,"pc5":15999,"cu5":5333,"p10":21000,"pc10":26880,"cu10":8960}];
+  const DECANTS_CATALOG = DECANTS_RAW.map(d => {
+    const match = Object.values(PRODUCTS_BY_SLUG).find(p => p.brand === d.brand && p.name === d.name);
+    return {
+      ...d,
+      img: match ? match.img : null,
+      productSlug: match ? match.slug : null,
+      slug5: slugify(`decant-5ml-${d.brand}-${d.name}`),
+      slug10: slugify(`decant-10ml-${d.brand}-${d.name}`)
+    };
+  });
+  const DECANTS_BY_KEY = {};
+  DECANTS_CATALOG.forEach(d => {
+    DECANTS_BY_KEY[d.slug5] = {
+      slug: d.slug5, name: `Decant 5ml — ${d.name}`, brand: d.brand, img: d.img,
+      price: d.p5, priceCard: d.pc5, cuota: d.cu5, isDecant: true, decantMl: 5
+    };
+    DECANTS_BY_KEY[d.slug10] = {
+      slug: d.slug10, name: `Decant 10ml — ${d.name}`, brand: d.brand, img: d.img,
+      price: d.p10, priceCard: d.pc10, cuota: d.cu10, isDecant: true, decantMl: 10
+    };
+  });
+  const decantSelectedSize = {};
+
+  function decantPriceBlock(d, ml) {
+    const p = ml === 10 ? d.p10 : d.p5;
+    const pc = ml === 10 ? d.pc10 : d.pc5;
+    const cu = ml === 10 ? d.cu10 : d.cu5;
+    return `
+      <div class="price-block">
+        <div class="price-cash-box">
+          <span class="price-cash-amount">${pesoPrice(p)}</span>
+          <span class="price-cash-label">Transferencia o efectivo (${ml} ml)</span>
+        </div>
+        <div class="price-card-row">
+          <span class="price-card-label">Tarjeta en ${CARD_INSTALLMENTS} cuotas:</span>
+          <span class="price-card-amount">${pesoPrice(pc)}</span>
+          <span class="price-cuota">(${CARD_INSTALLMENTS} cuotas de ${pesoPrice(cu)})</span>
+        </div>
+      </div>`;
+  }
+
+  function renderDecantsGrid() {
+    const grid = document.getElementById("decantsGrid");
+    if (!grid) return;
+    grid.innerHTML = DECANTS_CATALOG.map((d, idx) => {
+      const ml = decantSelectedSize[idx] || 5;
+      const thumb = d.img ? `<img src="${d.img}" alt="${d.name}" loading="lazy">` : BOTTLE_ICON;
+      const notesHref = d.productSlug ? `#producto/${d.productSlug}` : "#decants";
+      return `
+        <div class="decant-card" data-didx="${idx}">
+          <a class="img-slot" href="${notesHref}">
+            ${thumb}
+            <span class="decant-pill-tag">Decant ${ml} ml</span>
+          </a>
+          <div class="info">
+            <div class="decant-brand-label">${d.brand}</div>
+            <div class="name">${d.name}</div>
+            <div class="decant-size-toggle" role="group" aria-label="Elegir tamaño">
+              <button type="button" class="decant-size-btn${ml === 5 ? " active" : ""}" data-ml="5">5 ml</button>
+              <button type="button" class="decant-size-btn${ml === 10 ? " active" : ""}" data-ml="10">10 ml</button>
+            </div>
+            <div class="decant-price-wrap">${decantPriceBlock(d, ml)}</div>
+            <div class="decant-actions">
+              <button type="button" class="decant-add-btn">Sumar al pack</button>
+              ${d.productSlug ? `<a class="decant-notes-link" href="${notesHref}">Ver notas</a>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function showDecants() {
+    hideAllViews();
+    document.title = "Decants 5 ml y 10 ml — Pack Descubrimiento | Igris Perfumería";
+    if (decantsView) decantsView.style.display = "block";
+    renderDecantsGrid();
+    updateDecantsPackBar();
+    window.scrollTo(0, 0);
+  }
+
+  function updateNavActive(hash) {
+    const links = [
+      document.getElementById("navHomeLink"),
+      document.getElementById("navDecantsLink"),
+      document.getElementById("navOffersLink")
+    ];
+    links.forEach(el => el && el.classList.remove("active"));
+    if (hash === "#decants") {
+      links[1] && links[1].classList.add("active");
+    } else if (hash === "#ofertas") {
+      links[2] && links[2].classList.add("active");
+    } else {
+      links[0] && links[0].classList.add("active");
+    }
+  }
+
   function routeFromHash() {
-    const hash = window.location.hash; // ej: "#producto/...", "#marca/...", "#ofertas"
+    const hash = window.location.hash; // ej: "#producto/...", "#marca/...", "#ofertas", "#decants"
+    updateNavActive(hash);
     if (hash.startsWith("#producto/")) {
       showProduct(decodeURIComponent(hash.replace("#producto/", "")));
     } else if (hash.startsWith("#marca/")) {
       showBrand(decodeURIComponent(hash.replace("#marca/", "")));
     } else if (hash === "#ofertas") {
       showOffers();
+    } else if (hash === "#decants") {
+      showDecants();
     } else {
       showHome();
     }
@@ -3394,7 +3765,22 @@
       ? `${CARD_INSTALLMENTS} cuotas de ${formatPrice(cartCuotaTotal())}`
       : "";
 
-    if (cart.length === 0) {
+    const decantQty = cart.reduce((s, it) => s + (it.isDecant ? it.qty : 0), 0);
+    const bottleQty = cart.reduce((s, it) => s + (!it.isDecant ? it.qty : 0), 0);
+    const needsMoreDecants = decantQty > 0 && decantQty < 3 && bottleQty === 0;
+    const noticeEl = document.getElementById("cartPackNotice");
+    if (noticeEl) {
+      if (needsMoreDecants) {
+        const faltan = 3 - decantQty;
+        noticeEl.innerHTML = `<strong>Pack Descubrimiento (${decantQty}/3):</strong> sumá <strong>${faltan} ${faltan === 1 ? "fragancia más" : "fragancias más"}</strong> (en 5 ml o 10 ml) para disfrutar el precio especial de pack y enviar tu pedido, o agregá un frasco entero. <a href="#decants" id="cartGoDecants">Seguir eligiendo decants</a>`;
+        noticeEl.classList.add("show");
+      } else {
+        noticeEl.classList.remove("show");
+        noticeEl.innerHTML = "";
+      }
+    }
+
+    if (cart.length === 0 || needsMoreDecants) {
       cartWhatsappBtn.classList.add("disabled");
       cartWhatsappBtn.removeAttribute("href");
     } else {
@@ -3403,7 +3789,97 @@
     }
 
     cartContinueRow.classList.toggle("show", cart.length > 0);
+    updateDecantsPackBar();
   }
+
+  function updateDecantsPackBar() {
+    const bar = document.getElementById("decantsPackBar");
+    const title = document.getElementById("decantsPackTitle");
+    const fill = document.getElementById("decantsProgressFill");
+    if (!bar || !title || !fill) return;
+    const decantQty = cart.reduce((s, it) => s + (it.isDecant ? it.qty : 0), 0);
+    const bottleQty = cart.reduce((s, it) => s + (!it.isDecant ? it.qty : 0), 0);
+    if (bottleQty > 0) {
+      bar.classList.add("ready");
+      fill.style.width = "100%";
+      title.textContent = decantQty > 0
+        ? `✓ Beneficio activo: llevás un frasco entero + ${decantQty} decant${decantQty > 1 ? "s" : ""} listo${decantQty > 1 ? "s" : ""} para pedir`
+        : "✓ Como llevás un frasco entero en tu carrito, podés sumar desde 1 decant individual";
+    } else if (decantQty >= 3) {
+      bar.classList.add("ready");
+      fill.style.width = "100%";
+      title.textContent = `✓ ¡Pack Descubrimiento completo! (${decantQty} decants listos para pedir por WhatsApp)`;
+    } else {
+      bar.classList.remove("ready");
+      fill.style.width = Math.round((decantQty / 3) * 100) + "%";
+      const faltan = 3 - decantQty;
+      title.textContent = decantQty === 0
+        ? "Armá tu Pack Descubrimiento: elegí 3 o más fragancias (5 ml o 10 ml)"
+        : `Llevás ${decantQty} de 3 fragancias en tu pack — sumá ${faltan} más para completarlo`;
+    }
+  }
+
+  function addDecantToCart(decantSlug) {
+    const d = DECANTS_BY_KEY[decantSlug];
+    if (!d) return;
+    const existing = cart.find(it => it.slug === d.slug);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({
+        slug: d.slug,
+        name: d.name,
+        brand: d.brand,
+        img: d.img || null,
+        price: d.price,
+        priceCard: d.priceCard,
+        cuota: d.cuota,
+        isDecant: true,
+        decantMl: d.decantMl,
+        qty: 1
+      });
+    }
+    saveCart();
+    renderCart();
+  }
+
+  const decantsGridEl = document.getElementById("decantsGrid");
+  if (decantsGridEl) {
+    decantsGridEl.addEventListener("click", (e) => {
+      const card = e.target.closest(".decant-card");
+      if (!card) return;
+      const idx = Number(card.dataset.didx);
+      const d = DECANTS_CATALOG[idx];
+      if (!d) return;
+      const sizeBtn = e.target.closest(".decant-size-btn");
+      if (sizeBtn) {
+        const ml = Number(sizeBtn.dataset.ml);
+        decantSelectedSize[idx] = ml;
+        card.querySelectorAll(".decant-size-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.ml) === ml));
+        const tag = card.querySelector(".decant-pill-tag");
+        if (tag) tag.textContent = `Decant ${ml} ml`;
+        const pw = card.querySelector(".decant-price-wrap");
+        if (pw) pw.innerHTML = decantPriceBlock(d, ml);
+        return;
+      }
+      const addBtn = e.target.closest(".decant-add-btn");
+      if (addBtn) {
+        const ml = decantSelectedSize[idx] || 5;
+        addDecantToCart(ml === 10 ? d.slug10 : d.slug5);
+        addBtn.textContent = "✓ Sumado";
+        setTimeout(() => { addBtn.textContent = "Sumar al pack"; }, 900);
+      }
+    });
+  }
+  const dvBack = document.getElementById("dvBack");
+  if (dvBack) dvBack.addEventListener("click", (e) => { e.preventDefault(); window.location.hash = ""; });
+  const decantsOpenCartBtn = document.getElementById("decantsOpenCartBtn");
+  if (decantsOpenCartBtn) decantsOpenCartBtn.addEventListener("click", () => { renderCart(); openCart(); });
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.id === "cartGoDecants") {
+      closeCart();
+    }
+  });
 
   cartBtn.addEventListener("click", () => {
     renderCart();
