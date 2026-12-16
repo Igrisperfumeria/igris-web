@@ -2797,7 +2797,7 @@
 
 <script src="catalogo-01.js?v=20261211-decants-v2"></script>
 <script src="catalogo-02.js?v=20261211-decants-v2"></script>
-<script src="catalogo-sync.js?v=20261216-min4"></script>
+<script src="catalogo-sync.js?v=20261216-ma-summit"></script>
 <script>
   /* =========================================================================
      GUÍA RÁPIDA — Marcas Populares y secciones por marca
@@ -3583,6 +3583,16 @@
     const h = window.location.hash;
     if (h === "#ofertas") showOffers();
     else if (h.startsWith("#marca/")) showBrand(decodeURIComponent(h.replace("#marca/", "")));
+    else if (h.startsWith("#producto/")) {
+      const oldSlug = decodeURIComponent(h.replace("#producto/", ""));
+      if (PRODUCTS_BY_SLUG[oldSlug]) {
+        showProduct(oldSlug);
+      } else {
+        const basePrefix = oldSlug.replace(/-[0-9]+$/, "-");
+        const matchedSlug = Object.keys(PRODUCTS_BY_SLUG).find(k => k.startsWith(basePrefix));
+        if (matchedSlug) window.location.hash = "#producto/" + matchedSlug;
+      }
+    }
   };
 
 

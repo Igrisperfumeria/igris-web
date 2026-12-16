@@ -141,16 +141,21 @@
       });
     });
 
-    // Asegurar Lattafa Sublime y Summit con sus datos enriquecidos y sincronizados con la hoja
+    // 1b. Limpiar Summit si por error figuraba dentro de Lattafa
+    if (Array.isArray(cat["Lattafa"])) {
+      cat["Lattafa"] = cat["Lattafa"].filter(p => !norm(p.name).includes("summit"));
+    }
+
+    // 2. Asegurar Lattafa Bade'e Al Oud Sublime con sus datos enriquecidos y sincronizados con la hoja
     if (Array.isArray(cat["Lattafa"])) {
       const lattafa = cat["Lattafa"];
       const latUpd = updatesMap["Lattafa"] || [];
 
       const subRow = latUpd.find(u => norm(u.excelName).includes("sublime"));
       const subIdx = lattafa.findIndex(p => norm(p.name).includes("sublime"));
-      const subPrice = (subRow && subRow.price > 0) ? subRow.price : 83000;
-      const subCard = (subRow && subRow.priceCard > 0) ? subRow.priceCard : 106239;
-      const subCuota = (subRow && subRow.cuota > 0) ? subRow.cuota : 35413;
+      const subPrice = (subRow && subRow.price > 0) ? subRow.price : 81000;
+      const subCard = (subRow && subRow.priceCard > 0) ? subRow.priceCard : (Math.round((subPrice * 1.28) / 3) * 3);
+      const subCuota = (subRow && subRow.cuota > 0) ? subRow.cuota : Math.round(subCard / 3);
       const subSinStock = subRow ? !!subRow.sinStock : false;
 
       const sublimeData = {
@@ -174,10 +179,15 @@
       } else {
         lattafa.push(sublimeData);
       }
+    }
 
-      const sumRow = latUpd.find(u => norm(u.excelName).includes("summit"));
-      const sumIdx = lattafa.findIndex(p => norm(p.name).includes("summit"));
-      const sumPrice = (sumRow && sumRow.price > 0) ? sumRow.price : 82000;
+    // 3. Asegurar Maison Alhambra Summit en Maison Alhambra (buscando su fila en Maison Alhambra o Lattafa en Sheets)
+    if (Array.isArray(cat["Maison Alhambra"])) {
+      const maList = cat["Maison Alhambra"];
+      const allUpd = [...(updatesMap["Maison Alhambra"] || []), ...(updatesMap["Lattafa"] || [])];
+      const sumRow = allUpd.find(u => norm(u.excelName).includes("summit"));
+      const sumIdx = maList.findIndex(p => norm(p.name).includes("summit"));
+      const sumPrice = (sumRow && sumRow.price > 0) ? sumRow.price : 81000;
       const sumCard = (sumRow && sumRow.priceCard > 0) ? sumRow.priceCard : (Math.round((sumPrice * 1.28) / 3) * 3);
       const sumCuota = (sumRow && sumRow.cuota > 0) ? sumRow.cuota : Math.round(sumCard / 3);
       const sumSinStock = sumRow ? !!sumRow.sinStock : true;
@@ -189,7 +199,7 @@
         cuota: sumCuota,
         ml: 100,
         sinStock: sumSinStock,
-        img: "img/lattafa-summit.png",
+        img: "img/maison-alhambra-summit.png",
         accords: ["amaderado", "cálido especiado", "avainillado", "ámbar", "aromático"],
         notes: {
           top: ["bergamota", "cardamomo", "pimienta rosa"],
@@ -199,9 +209,9 @@
         summary: "Fragancia masculina especiada y amaderada con salida fresca de bergamota y cardamomo y secado cálido de vainilla y sándalo."
       };
       if (sumIdx >= 0) {
-        lattafa[sumIdx] = { ...lattafa[sumIdx], ...summitData, img: lattafa[sumIdx].img || summitData.img };
+        maList[sumIdx] = { ...maList[sumIdx], ...summitData, img: maList[sumIdx].img || summitData.img };
       } else {
-        lattafa.push(summitData);
+        maList.push(summitData);
       }
     }
   }
