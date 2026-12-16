@@ -2797,7 +2797,7 @@
 
 <script src="catalogo-01.js?v=20261211-decants-v2"></script>
 <script src="catalogo-02.js?v=20261211-decants-v2"></script>
-<script src="catalogo-sync.js?v=20261216"></script>
+<script src="catalogo-sync.js?v=20261216-live"></script>
 <script>
   /* =========================================================================
      GUÍA RÁPIDA — Marcas Populares y secciones por marca
@@ -3170,7 +3170,7 @@
   function normalizeSearch(str) {
     return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
-  const SEARCH_INDEX = Object.values(PRODUCTS_BY_SLUG).map(p => ({
+  let SEARCH_INDEX = Object.values(PRODUCTS_BY_SLUG).map(p => ({
     product: p,
     haystack: normalizeSearch(`${p.name} ${p.brand}`)
   }));
@@ -3395,7 +3395,7 @@
   }
 
   /* ---- OFERTAS NAVIDEÑAS (destacados primero, luego mayor % OFF) ---- */
-  const XMAS_DEALS = Object.values(PRODUCTS_BY_SLUG)
+  let XMAS_DEALS = Object.values(PRODUCTS_BY_SLUG)
     .filter(p => p.oldPrice && !p.sinStock)
     .sort((a, b) => (a.xmasRank - b.xmasRank) || (b.discountPct - a.discountPct));
 
@@ -3553,6 +3553,35 @@
 
   window.addEventListener("hashchange", routeFromHash);
   routeFromHash();
+
+  window.__IGRIS_REFRESH_UI = function() {
+    Object.keys(BRAND_CATALOG).forEach(slug => {
+      const b = BRAND_CATALOG[slug];
+      b.products = buildBrandProducts(b.displayName);
+    });
+    Object.keys(PRODUCTS_BY_SLUG).forEach(k => delete PRODUCTS_BY_SLUG[k]);
+    Object.values(BRAND_CATALOG).forEach(brand => {
+      brand.products.forEach(p => {
+        PRODUCTS_BY_SLUG[p.slug] = { ...p, brand: brand.displayName };
+      });
+    });
+    SEARCH_INDEX = Object.values(PRODUCTS_BY_SLUG).map(p => ({
+      product: p,
+      haystack: normalizeSearch(`${p.name} ${p.brand}`)
+    }));
+    BRAND_SECTIONS.forEach(s => {
+      s.products = BRAND_CATALOG[s.slug].products;
+      renderBrandPage(s.slug);
+    });
+    XMAS_DEALS = Object.values(PRODUCTS_BY_SLUG)
+      .filter(p => p.oldPrice && !p.sinStock)
+      .sort((a, b) => (a.xmasRank - b.xmasRank) || (b.discountPct - a.discountPct));
+    renderXmasDealsPage();
+    const h = window.location.hash;
+    if (h === "#ofertas") showOffers();
+    else if (h.startsWith("#marca/")) showBrand(decodeURIComponent(h.replace("#marca/", "")));
+  };
+
 
   // Logo de IGRIS: siempre vuelve al inicio, estés donde estés (inicio,
   // ficha de producto o de marca). Si ya estás en el inicio no cambia el
