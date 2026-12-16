@@ -100,16 +100,43 @@
         }
         if (match) {
           if (match.price && match.price > 0) {
-            if (prod.price && match.price < prod.price && !prod.oldPrice) {
-              prod.oldPrice = prod.price;
-            } else if (prod.oldPrice && match.price >= prod.oldPrice) {
-              delete prod.oldPrice;
-            }
+            const prevPrice = prod.price;
             prod.price = match.price;
             prod.priceCard = match.priceCard || (Math.round((match.price * 1.28) / 3) * 3);
             prod.cuota = match.cuota || Math.round(prod.priceCard / 3);
+
+            // Determinar precio anterior de referencia (prioriza Col G de Sheets si da >= 4%, sino oldPrice previo o baja real >= 5%)
+            let candidateOld = prod.oldPrice || 0;
+            if (match.oldPriceRef && match.oldPriceRef > prod.price) {
+              candidateOld = match.oldPriceRef;
+            } else if (prevPrice && prod.price < prevPrice && !candidateOld) {
+              candidateOld = prevPrice;
+            }
+
+            if (candidateOld > prod.price) {
+              const pct = Math.round((1 - prod.price / candidateOld) * 100);
+              if (pct >= 4) {
+                prod.oldPrice = candidateOld;
+              } else {
+                delete prod.oldPrice;
+              }
+            } else {
+              delete prod.oldPrice;
+            }
           }
           prod.sinStock = !!match.sinStock;
+        }
+      });
+    });
+
+    // Limpieza final: sacar etiqueta de oferta a cualquier producto con menos de 4% OFF
+    Object.keys(cat).forEach(brand => {
+      const list = cat[brand];
+      if (!Array.isArray(list)) return;
+      list.forEach(prod => {
+        if (prod.oldPrice && prod.price) {
+          const pct = Math.round((1 - prod.price / prod.oldPrice) * 100);
+          if (pct < 4) delete prod.oldPrice;
         }
       });
     });
@@ -205,6 +232,7 @@
         const priceEfvo = parseArs(r[3]);
         const price3C = parseArs(r[4]);
         const cuota = parseArs(r[5]);
+        const oldPriceRef = parseArs(r[6]);
         const estado = String(r[10] || "").trim();
         const sinStock = estado.toUpperCase().includes("SIN STOCK");
 
@@ -214,6 +242,7 @@
           price: priceEfvo,
           priceCard: price3C,
           cuota: cuota,
+          oldPriceRef: oldPriceRef,
           sinStock: sinStock,
           estado: estado
         });

@@ -2797,7 +2797,7 @@
 
 <script src="catalogo-01.js?v=20261211-decants-v2"></script>
 <script src="catalogo-02.js?v=20261211-decants-v2"></script>
-<script src="catalogo-sync.js?v=20261216-live"></script>
+<script src="catalogo-sync.js?v=20261216-min4"></script>
 <script>
   /* =========================================================================
      GUÍA RÁPIDA — Marcas Populares y secciones por marca
@@ -3121,8 +3121,11 @@
       return a.name.localeCompare(b.name, "es", { sensitivity: "base" });
     });
     return sorted.map(p => {
-      const hasDisc = !!(p.oldPrice && !p.sinStock && p.oldPrice > p.price);
-      const discPct = hasDisc ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+      const rawDiscPct = (p.oldPrice && !p.sinStock && p.oldPrice > p.price)
+        ? Math.round((1 - p.price / p.oldPrice) * 100)
+        : 0;
+      const hasDisc = rawDiscPct >= 4;
+      const discPct = hasDisc ? rawDiscPct : 0;
       return {
         name: p.name,
         price: pesoPrice(p.price),
