@@ -1691,417 +1691,6 @@
     .brand-crest-banner img.crest-flourish { display: none; }
   }
 
-  /* =========================================================================
-     TEMA NAVIDEÑO IGRIS — Edición Especial Navidad
-     Paleta: Rojo Vino (#8b1e24), Verde Pino (#16382b), Dorado Champán (#c9a35a)
-     ========================================================================= */
-  :root {
-    --xmas-red: #8b1e24;
-    --xmas-red-bright: #b0262e;
-    --xmas-red-dark: #5c1015;
-    --xmas-green: #16382b;
-    --xmas-green-light: #21523f;
-    --xmas-gold-bright: #e8c77b;
-    --bg: #fdfaf5;
-    --panel: #fffdf9;
-  }
-
-  /* Franja superior navideña */
-  .xmas-ribbon {
-    background: linear-gradient(90deg, var(--xmas-red-dark), var(--xmas-red), var(--xmas-red-dark));
-    color: #fff8ea;
-    text-align: center;
-    padding: 9px 16px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    border-bottom: 2px solid var(--gold);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    position: relative;
-    z-index: 35;
-  }
-  .xmas-ribbon a {
-    color: var(--xmas-gold-bright);
-    text-decoration: underline;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .xmas-ribbon a:hover { color: #ffffff; }
-
-  /* Nieve sutil de fondo (no bloquea clics ni carga el celular) */
-  .xmas-snow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 25;
-    overflow: hidden;
-  }
-  .xmas-flake {
-    position: absolute;
-    top: -12px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(232,199,123,.55) 70%, rgba(255,255,255,0) 100%);
-    opacity: .65;
-    animation: xmasSnowFall linear infinite;
-  }
-  @keyframes xmasSnowFall {
-    0%   { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
-    10%  { opacity: .7; }
-    90%  { opacity: .55; }
-    100% { transform: translate3d(var(--drift, 24px), 105vh, 0) rotate(360deg); opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .xmas-snow { display: none !important; }
-  }
-
-  /* Toque navideño elegante en Crest Banner, Header y Nav */
-  .brand-crest-banner {
-    background: linear-gradient(180deg, #fffcf6 0%, #fffdf9 100%);
-    position: relative;
-  }
-  nav.main-nav {
-    background: var(--xmas-green);
-    border-bottom: 2px solid var(--gold);
-  }
-  nav.main-nav a {
-    color: #f7efe0;
-  }
-  nav.main-nav a:hover,
-  nav.main-nav a.active {
-    color: var(--xmas-gold-bright);
-    border-bottom-color: var(--xmas-gold-bright);
-  }
-  nav.main-nav a.nav-xmas-link {
-    color: var(--xmas-gold-bright);
-    font-weight: 800;
-  }
-
-  /* Hero Navideño */
-  .hero {
-    border-top: 3px solid var(--xmas-red);
-    border-bottom: 3px solid var(--gold);
-  }
-  .hero-overlay {
-    background: linear-gradient(180deg, rgba(22,56,43,.34) 0%, rgba(92,16,21,.62) 100%);
-  }
-  .hero-xmas-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(139, 30, 36, 0.88);
-    border: 1px solid var(--xmas-gold-bright);
-    color: #fff6e5;
-    padding: 5px 16px;
-    border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-    box-shadow: 0 4px 16px rgba(0,0,0,.28);
-  }
-  .hero-xmas-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 16px;
-    padding: 11px 26px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--gold) 0%, #dfbc70 50%, var(--gold-deep) 100%);
-    color: #1f140d;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: .8px;
-    text-transform: uppercase;
-    text-decoration: none;
-    box-shadow: 0 6px 20px rgba(0,0,0,.35);
-    border: 1px solid #f7e2aa;
-  }
-  .hero-xmas-cta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px rgba(0,0,0,.45);
-  }
-  @media (max-width: 760px) {
-    .hero-xmas-pill { font-size: 10px; padding: 4px 12px; margin-bottom: 6px; }
-    .hero-xmas-cta { margin-top: 10px; padding: 8px 18px; font-size: 11.5px; }
-  }
-  @media (max-width: 480px) {
-    .hero { height: clamp(210px, 52vw, 320px); }
-    .hero-text h1, .hero-text h2 { font-size: 32px; margin-bottom: 4px; }
-    .hero-text p { font-size: 15px; }
-  }
-
-  /* Trust badges con acento navideño */
-  .badge-item .icon {
-    border-color: var(--gold);
-    background: #fff9ee;
-  }
-  .badge-item .icon svg { color: var(--xmas-red); }
-
-  /* Sección Destacada: OFERTAS NAVIDEÑAS */
-  .xmas-deals-section {
-    max-width: 1220px;
-    margin: 8px auto 12px;
-    padding: 28px 24px 30px;
-    background: linear-gradient(180deg, rgba(139,30,36,.06) 0%, rgba(22,56,43,.04) 100%);
-    border: 1.5px solid rgba(201,163,90,.65);
-    border-radius: 18px;
-    position: relative;
-  }
-  .xmas-deals-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-  }
-  .xmas-deals-title-wrap { display: flex; flex-direction: column; gap: 4px; }
-  .xmas-deals-eyebrow {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--xmas-red);
-  }
-  .xmas-deals-head h3 {
-    margin: 0;
-    font-family: 'Cormorant', serif;
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: var(--xmas-green);
-    line-height: 1.1;
-  }
-  .xmas-deals-sub {
-    margin: 2px 0 0;
-    font-size: 13.5px;
-    color: var(--muted);
-  }
-  .xmas-deals-head-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .xmas-deals-head-right a {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--xmas-red);
-    text-decoration: underline;
-  }
-  @media (max-width: 760px) {
-    .xmas-deals-section { margin: 8px 12px 12px; padding: 20px 14px 22px; }
-    .xmas-deals-head h3 { font-size: 26px; }
-  }
-
-  /* Badge % OFF y Precio Anterior Tachado */
-  .xmas-off-badge {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    background: linear-gradient(135deg, var(--xmas-red-bright), var(--xmas-red-dark));
-    color: #fff7e6;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .5px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(232,199,123,.75);
-    box-shadow: 0 3px 10px rgba(92,16,21,.28);
-    z-index: 2;
-  }
-  .price-old-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 3px;
-    flex-wrap: wrap;
-  }
-  .price-old {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #8a7b6d;
-    text-decoration: line-through;
-    text-decoration-color: var(--xmas-red);
-    text-decoration-thickness: 1.5px;
-  }
-  .price-off-inline {
-    background: var(--xmas-red);
-    color: #fff;
-    font-size: 10.5px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 999px;
-    letter-spacing: .3px;
-  }
-  .pv-price .price-old { font-size: 15px; }
-  .pv-price .price-off-inline { font-size: 12px; padding: 3px 9px; }
-  .search-result-price .sr-old {
-    display: block;
-    font-size: 10.5px;
-    color: #8a7b6d;
-    text-decoration: line-through;
-    text-decoration-color: var(--xmas-red);
-    text-align: right;
-  }
-
-  /* Acento festivo sutil en tarjetas con descuento */
-  .brand-card.has-discount {
-    border-color: rgba(139,30,36,.32);
-  }
-  .brand-card.has-discount:hover {
-    border-color: var(--xmas-red);
-    box-shadow: 0 12px 26px rgba(139,30,36,.16);
-  }
-  .brand-card.has-discount .price-cash-box {
-    background: rgba(139, 30, 36, 0.08);
-    border: 1px solid rgba(139, 30, 36, 0.16);
-  }
-  .brand-card.has-discount .price-cash-label {
-    color: var(--xmas-red);
-  }
-
-  /* Cartel Grande de Bienvenida: ¡DESCUENTOS NAVIDEÑOS! */
-  .xmas-modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(18, 12, 10, 0.68);
-    backdrop-filter: blur(4px);
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .3s ease;
-  }
-  .xmas-modal-overlay.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .xmas-modal {
-    position: relative;
-    width: min(490px, 100%);
-    background: linear-gradient(155deg, #6e141a 0%, #440c10 52%, #16382b 100%);
-    color: #fff8eb;
-    border-radius: 22px;
-    border: 2px solid var(--xmas-gold-bright);
-    box-shadow: 0 24px 60px rgba(0,0,0,.55), inset 0 0 0 6px rgba(232,199,123,.14);
-    padding: 36px 28px 30px;
-    text-align: center;
-    transform: translateY(16px) scale(.96);
-    transition: transform .35s ease;
-  }
-  .xmas-modal-overlay.open .xmas-modal {
-    transform: translateY(0) scale(1);
-  }
-  .xmas-modal-close {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(232,199,123,.45);
-    background: rgba(0,0,0,.22);
-    color: #fff8eb;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .xmas-modal-close:hover {
-    background: rgba(232,199,123,.25);
-    color: #fff;
-  }
-  .xmas-modal-ornament {
-    font-size: 26px;
-    color: var(--xmas-gold-bright);
-    letter-spacing: 6px;
-    margin-bottom: 8px;
-  }
-  .xmas-modal-eyebrow {
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--xmas-gold-bright);
-    margin: 0 0 8px;
-  }
-  .xmas-modal h2 {
-    font-family: 'Cormorant', serif;
-    font-size: 44px;
-    font-weight: 700;
-    line-height: 1.05;
-    margin: 0 0 12px;
-    color: #ffffff;
-    text-shadow: 0 2px 14px rgba(0,0,0,.35);
-  }
-  .xmas-modal-highlight {
-    display: inline-block;
-    background: rgba(232,199,123,.18);
-    border: 1px solid var(--xmas-gold-bright);
-    color: var(--xmas-gold-bright);
-    font-size: 14px;
-    font-weight: 800;
-    padding: 6px 16px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-  }
-  .xmas-modal p.xmas-modal-desc {
-    margin: 0 auto 22px;
-    max-width: 380px;
-    font-size: 14.5px;
-    line-height: 1.5;
-    color: #f3e8d4;
-  }
-  .xmas-modal-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    max-width: 300px;
-    padding: 14px 24px;
-    border-radius: 999px;
-    border: 1px solid #fae6b5;
-    background: linear-gradient(135deg, #e8c77b 0%, #c9a35a 100%);
-    color: #24150c;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: .8px;
-    text-transform: uppercase;
-    cursor: pointer;
-    box-shadow: 0 8px 22px rgba(0,0,0,.35);
-  }
-  .xmas-modal-cta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(0,0,0,.45);
-  }
-  .xmas-modal-skip {
-    display: block;
-    margin: 12px auto 0;
-    background: none;
-    border: none;
-    color: rgba(243,232,212,.78);
-    font-size: 12.5px;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-  .xmas-modal-skip:hover { color: #fff; }
-  @media (max-width: 480px) {
-    .xmas-modal { padding: 30px 20px 24px; }
-    .xmas-modal h2 { font-size: 34px; }
-  }
-
   /* Pie informativo discreto (mejora visibilidad de marcas y tienda en Google) */
   .site-seo-footer {
     max-width: 1220px;
@@ -2150,7 +1739,7 @@
     animation: fadeSlideIn .4s ease;
   }
   .decants-hero {
-    background: linear-gradient(135deg, #16382b 0%, #234d3d 55%, #5c1015 100%);
+    background: linear-gradient(135deg, #2a2420 0%, #3d332a 60%, #5c2a2a 100%);
     color: #fff8eb;
     border-radius: 18px;
     border: 1.5px solid var(--gold);
@@ -2212,7 +1801,7 @@
     color: var(--ink);
     margin-bottom: 6px;
   }
-  .decants-pack-bar.ready .decants-pack-title { color: #16382b; }
+  .decants-pack-bar.ready .decants-pack-title { color: var(--gold-deep); }
   .decants-progress-track {
     width: 100%;
     max-width: 340px;
@@ -2393,7 +1982,7 @@
     margin: 18px auto 6px;
     padding: 20px 24px;
     border-radius: 16px;
-    background: linear-gradient(135deg, #16382b 0%, #204b3b 62%, #4e151a 100%);
+    background: linear-gradient(135deg, #2a2420 0%, #3d332a 60%, #5c2a2a 100%);
     border: 1.5px solid var(--gold);
     color: #fff8eb;
     display: flex;
@@ -2480,7 +2069,7 @@
   }
   .pv-decant-text strong {
     display: block;
-    color: #16382b;
+    color: var(--gold-deep);
     font-size: 13.5px;
     margin-bottom: 2px;
   }
@@ -2513,26 +2102,6 @@
   .spray-fx { display: none !important; }
   .social-icon-link { opacity: 1 !important; transform: none !important; }
 </style></noscript>
-
-<div class="xmas-snow" id="xmasSnow" aria-hidden="true"></div>
-
-<div class="xmas-ribbon">
-  <span>✦ Especial Navidad IGRIS · Descuentos Navideños hasta 32% OFF en perfumes seleccionados · 3 cuotas ✦</span>
-  <a href="#ofertas" id="xmasRibbonLink">Ver ofertas</a>
-</div>
-
-<div class="xmas-modal-overlay" id="xmasModalOverlay" role="dialog" aria-modal="true" aria-labelledby="xmasModalTitle">
-  <div class="xmas-modal">
-    <button type="button" class="xmas-modal-close" id="xmasModalClose" aria-label="Cerrar anuncio">&times;</button>
-    <div class="xmas-modal-ornament" aria-hidden="true">✦ ❄ ✦</div>
-    <p class="xmas-modal-eyebrow">Edición Especial Navidad · IGRIS</p>
-    <h2 id="xmasModalTitle">¡Descuentos Navideños!</h2>
-    <div class="xmas-modal-highlight">Hasta 32% OFF real sobre precio anterior</div>
-    <p class="xmas-modal-desc">Renovamos precios en los perfumes árabes más buscados para regalar estas fiestas. Aboná por transferencia, efectivo o en 3 cuotas.</p>
-    <button type="button" class="xmas-modal-cta" id="xmasModalCta">Ver Ofertas Navideñas</button>
-    <button type="button" class="xmas-modal-skip" id="xmasModalSkip">Ver todo el catálogo</button>
-  </div>
-</div>
 
 <div class="brand-crest-banner" id="brandCrestBanner" role="button" tabindex="0" aria-label="Ir al inicio">
   <img class="crest-flourish crest-flourish-left" src="img/imagen-02.png" alt="" aria-hidden="true">
@@ -2604,7 +2173,7 @@
   <ul>
     <li><a href="#" class="active" id="navHomeLink">Árabes</a></li>
     <li><a href="#decants" id="navDecantsLink">Decants (5 y 10 ml)</a></li>
-    <li><a href="#ofertas" class="nav-xmas-link" id="navOffersLink">✦ Ofertas Navideñas</a></li>
+    <li><a href="#ofertas" class="nav-xmas-link" id="navOffersLink">Ofertas</a></li>
   </ul>
 </nav>
 
@@ -2614,10 +2183,8 @@
     <img class="hero-photo" alt="">
     <div class="hero-overlay"></div>
     <div class="hero-text">
-      <div class="hero-xmas-pill">✦ Descuentos Navideños ✦</div>
       <h1>IGRIS<span class="sr-only"> Perfumería — Perfumes Árabes 100% Originales en Argentina</span></h1>
       <p>Donde la calidad encuentra su precio justo.</p>
-      <a href="#ofertas" class="hero-xmas-cta" id="heroXmasCta">Ver Ofertas Navideñas &rarr;</a>
     </div>
   </div>
 
@@ -2671,9 +2238,9 @@
 <section class="xmas-deals-section" id="ofertasNavidenas">
   <div class="xmas-deals-head">
     <div class="xmas-deals-title-wrap">
-      <span class="xmas-deals-eyebrow">✦ Especial Fiestas · Precios Rebajados</span>
-      <h3>Ofertas Navideñas</h3>
-      <p class="xmas-deals-sub">Los perfumes árabes más buscados con rebaja real respecto a su precio anterior.</p>
+      <span class="xmas-deals-eyebrow">Precios Rebajados</span>
+      <h3>Ofertas</h3>
+      <p class="xmas-deals-sub">Perfumes árabes con rebaja real respecto a su precio anterior.</p>
     </div>
     <div class="xmas-deals-head-right">
       <button type="button" class="brand-page-arrow" id="xmasPrev" aria-label="Ofertas anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -2714,7 +2281,7 @@
     <a href="https://wa.me/5491150218020" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://www.instagram.com/igris.perfumeria?stkn=bXdib2NudnpveDNq&amp;utm_source=qr" target="_blank" rel="noopener">Instagram @igris.perfumeria</a>
     <a href="#decants">Decants (Pack Descubrimiento)</a>
-    <a href="#ofertas">Ofertas Navideñas</a>
+    <a href="#ofertas">Ofertas</a>
   </div>
 </footer>
 </div><!-- /homeView -->
@@ -2797,7 +2364,7 @@
 
 <script src="catalogo-01.js?v=20261211-decants-v2"></script>
 <script src="catalogo-02.js?v=20261211-decants-v2"></script>
-<script src="catalogo-sync.js?v=20261216-9amdive"></script>
+<script src="catalogo-sync.js?v=20261228-ofertas"></script>
 <script>
   /* =========================================================================
      GUÍA RÁPIDA — Marcas Populares y secciones por marca
@@ -3431,8 +2998,8 @@
   renderXmasDealsPage();
 
   function showOffers() {
-    document.title = "Ofertas Navideñas | Igris Perfumería";
-    bvTitle.textContent = `Ofertas Navideñas (${XMAS_DEALS.length} perfumes)`;
+    document.title = "Ofertas | Igris Perfumería";
+    bvTitle.textContent = `Ofertas (${XMAS_DEALS.length} perfumes)`;
     bvGrid.innerHTML = XMAS_DEALS.map(productCardHTML).join("");
     hideAllViews();
     brandView.style.display = "block";
@@ -4163,61 +3730,7 @@
     wrap.classList.add("intro-play");
   }
   window.addEventListener("pageshow", playBrandIntro);
-
-  /* ---- NIEVE NAVIDEÑA SUTIL ---- */
-  (function initXmasSnow() {
-    const container = document.getElementById("xmasSnow");
-    if (!container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const count = window.innerWidth < 600 ? 14 : 24;
-    for (let i = 0; i < count; i++) {
-      const f = document.createElement("span");
-      f.className = "xmas-flake";
-      const size = (Math.random() * 5 + 3).toFixed(1);
-      f.style.width = size + "px";
-      f.style.height = size + "px";
-      f.style.left = (Math.random() * 100).toFixed(2) + "%";
-      f.style.setProperty("--drift", ((Math.random() * 50) - 25).toFixed(0) + "px");
-      f.style.animationDuration = (Math.random() * 9 + 9).toFixed(1) + "s";
-      f.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
-      container.appendChild(f);
-    }
-  })();
-
-  /* ---- CARTEL GRANDE AL ABRIR: ¡DESCUENTOS NAVIDEÑOS! ---- */
-  (function initXmasModal() {
-    const overlay = document.getElementById("xmasModalOverlay");
-    const closeBtn = document.getElementById("xmasModalClose");
-    const ctaBtn = document.getElementById("xmasModalCta");
-    const skipBtn = document.getElementById("xmasModalSkip");
-    if (!overlay) return;
-
-    function closeModal() {
-      overlay.classList.remove("open");
-      try { sessionStorage.setItem("igris_xmas_modal_seen", "1"); } catch (e) {}
-    }
-
-    if (closeBtn) closeBtn.addEventListener("click", closeModal);
-    if (skipBtn) skipBtn.addEventListener("click", closeModal);
-    overlay.addEventListener("click", (e) => {
-      if (e.target === overlay) closeModal();
-    });
-    if (ctaBtn) ctaBtn.addEventListener("click", () => {
-      closeModal();
-      const dealsEl = document.getElementById("ofertasNavidenas");
-      if (window.location.hash) {
-        window.location.hash = "#ofertas";
-      } else if (dealsEl) {
-        dealsEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    });
-
-    let seen = false;
-    try { seen = sessionStorage.getItem("igris_xmas_modal_seen") === "1"; } catch (e) {}
-    if (!seen && (!window.location.hash || window.location.hash === "#")) {
-      setTimeout(() => overlay.classList.add("open"), 450);
-    }
-  })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b197150d670d484880db04be8e969c98"}'></script><!-- End Cloudflare Web Analytics -->
-  
+
+
 </body></html>
