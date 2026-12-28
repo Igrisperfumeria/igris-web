@@ -7,6 +7,7 @@
   const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSMJZen2ZJIXFKslPSF7IJ56EgQZ2YNpOA2Lw0_btKJAni2KsC21HTbVg-AsPA1LZ1X5vKPLVuLsO72/pub?gid=1538915935&single=true&output=csv";
   const cat = window.__CATALOGO;
   if (!cat) return;
+  const MIN_DISCOUNT_PCT = 4;
 
   const BRAND_MAP = {
     "AFNAN": "Afnan",
@@ -116,7 +117,7 @@
 
             if (candidateOld > prod.price) {
               const pct = Math.round((1 - prod.price / candidateOld) * 100);
-              if (pct >= 4) {
+              if (pct >= MIN_DISCOUNT_PCT) {
                 prod.oldPrice = candidateOld;
               } else {
                 delete prod.oldPrice;
@@ -137,7 +138,7 @@
       list.forEach(prod => {
         if (prod.oldPrice && prod.price) {
           const pct = Math.round((1 - prod.price / prod.oldPrice) * 100);
-          if (pct < 4) delete prod.oldPrice;
+          if (pct < MIN_DISCOUNT_PCT) delete prod.oldPrice;
         }
       });
     });
@@ -166,7 +167,7 @@
         cuota: subCuota,
         ml: 100,
         sinStock: subSinStock,
-        img: "img/lattafa-sublime.png",
+        img: "img/perfume-300.jpg",
         accords: ["afrutado", "dulce", "rosas", "amaderado", "fresco", "almizclado"],
         notes: {
           top: ["manzana", "lichi", "rosa"],
@@ -200,7 +201,7 @@
         cuota: sumCuota,
         ml: 100,
         sinStock: sumSinStock,
-        img: "img/maison-alhambra-summit.png",
+        img: "img/perfume-301.jpg",
         accords: ["amaderado", "cálido especiado", "avainillado", "ámbar", "aromático"],
         notes: {
           top: ["bergamota", "cardamomo", "pimienta rosa"],
