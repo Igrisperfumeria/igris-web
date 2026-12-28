@@ -2091,6 +2091,122 @@
     background: var(--gold-deep);
     color: #fff;
   }
+
+  /* ---------- SECCIÓN OFERTAS (restaurada sin tema navideño) ---------- */
+  .xmas-deals-section {
+    max-width: 1220px;
+    margin: 18px auto 12px;
+    padding: 28px 24px 30px;
+    background: linear-gradient(180deg, rgba(201,163,90,.08) 0%, rgba(255,253,249,.95) 100%);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+  }
+  .xmas-deals-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .xmas-deals-title-wrap { display: flex; flex-direction: column; gap: 4px; }
+  .xmas-deals-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+  }
+  .xmas-deals-head h3 {
+    margin: 0;
+    font-family: 'Cormorant', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .xmas-deals-sub {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .xmas-deals-head-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .xmas-deals-head-right a {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--gold-deep);
+    text-decoration: underline;
+  }
+  .xmas-off-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--charcoal);
+    color: #fff8eb;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 3px 10px rgba(26,22,19,.22);
+    z-index: 2;
+  }
+  .price-old-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+    flex-wrap: wrap;
+  }
+  .price-old {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+  }
+  .price-off-inline {
+    background: var(--accent-wine);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: .3px;
+  }
+  .pv-price .price-old { font-size: 15px; }
+  .pv-price .price-off-inline { font-size: 12px; padding: 3px 9px; }
+  .search-result-price .sr-old {
+    display: block;
+    font-size: 10.5px;
+    color: var(--muted);
+    text-decoration: line-through;
+    text-align: right;
+  }
+  .brand-card.has-discount {
+    border-color: rgba(168,130,63,.55);
+  }
+  .brand-card.has-discount:hover {
+    border-color: var(--gold-deep);
+    box-shadow: 0 12px 26px rgba(26,22,19,.14);
+  }
+  .brand-card.has-discount .price-cash-box {
+    background: rgba(168,130,63,.16);
+    border: 1px solid rgba(168,130,63,.28);
+  }
+  .brand-card.has-discount .price-cash-label {
+    color: var(--gold-deep);
+  }
+  @media (max-width: 760px) {
+    .xmas-deals-section { margin: 14px 12px 12px; padding: 20px 14px 22px; }
+    .xmas-deals-head h3 { font-size: 26px; }
+  }
 </style>
 
 <noscript><style>
