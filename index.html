@@ -2207,6 +2207,125 @@
     .xmas-deals-section { margin: 14px 12px 12px; padding: 20px 14px 22px; }
     .xmas-deals-head h3 { font-size: 26px; }
   }
+
+  /* ---------- FIX DEFINITIVO SECCIÓN OFERTAS ---------- */
+  #ofertasNavidenas.xmas-deals-section {
+    max-width: 1220px;
+    width: calc(100% - 48px);
+    margin: 18px auto 12px;
+    padding: 28px 24px 30px;
+    background: linear-gradient(180deg, rgba(201,163,90,.08) 0%, rgba(255,253,249,.95) 100%);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    overflow: visible;
+  }
+  #ofertasNavidenas .xmas-deals-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  #ofertasNavidenas .xmas-deals-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1 1 320px;
+  }
+  #ofertasNavidenas .xmas-deals-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+  }
+  #ofertasNavidenas .xmas-deals-head h3 {
+    margin: 0;
+    font-family: 'Cormorant', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  #ofertasNavidenas .xmas-deals-sub {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  #ofertasNavidenas .xmas-deals-head-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  #ofertasNavidenas .xmas-deals-head-right a {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--gold-deep);
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+  .brand-card .img-slot {
+    position: relative;
+    overflow: hidden;
+  }
+  .xmas-off-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--charcoal);
+    color: #fff8eb;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 3px 10px rgba(26,22,19,.22);
+    z-index: 2;
+    white-space: nowrap;
+    line-height: 1.1;
+  }
+  .price-old-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .price-old {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    white-space: nowrap;
+  }
+  .price-off-inline {
+    background: var(--accent-wine);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: .2px;
+    white-space: nowrap;
+  }
+  .price-cash-box {
+    min-width: 0;
+    overflow: hidden;
+  }
+  @media (max-width: 760px) {
+    #ofertasNavidenas.xmas-deals-section {
+      width: calc(100% - 24px);
+      margin: 14px auto 12px;
+      padding: 20px 14px 22px;
+    }
+    #ofertasNavidenas .xmas-deals-head h3 { font-size: 26px; }
+  }
 </style>
 
 <noscript><style>
