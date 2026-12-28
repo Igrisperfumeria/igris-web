@@ -2729,6 +2729,209 @@
     .quiz-card h2 { font-size: 28px; }
     .quiz-options, .quiz-recs-grid { grid-template-columns: 1fr; }
   }
+
+  /* ---------- ETAPA 3: QUIZ 3 OPCIONES, FLOTANTE, FICHAS Y CONFIANZA ---------- */
+  .quiz-recs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 900px) {
+    .quiz-recs-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .quiz-recs-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Tarjeta flotante discreta del Quiz (abajo a la izquierda, sin chocar con el carrito) */
+  .quiz-float-card {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    z-index: 38;
+    width: min(310px, calc(100vw - 36px));
+    background: var(--charcoal);
+    color: #fff8eb;
+    border: 1.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 14px 34px rgba(26,22,19,.28);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .quiz-float-card.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .quiz-float-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .quiz-float-eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .quiz-float-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #fff;
+  }
+  .quiz-float-close {
+    border: none;
+    background: rgba(255,255,255,.1);
+    color: #fff8eb;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .quiz-float-close:hover { background: rgba(255,255,255,.22); }
+  .quiz-float-desc {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #e6dcc8;
+  }
+  .quiz-float-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .quiz-float-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e8c77b 0%, #c9a35a 100%);
+    color: #24150c;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .quiz-float-cta:hover { transform: translateY(-1px); }
+  .quiz-float-skip {
+    border: none;
+    background: none;
+    color: #cfc3ae;
+    font-size: 11.5px;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+  }
+  @media (max-width: 520px) {
+    .quiz-float-card {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: auto;
+      padding: 11px 14px;
+      gap: 6px;
+    }
+    .quiz-float-desc { display: none; }
+  }
+
+  /* Datos escaneables en ficha de producto */
+  .pv-quick-specs {
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0;
+  }
+  .pv-quick-specs.show { display: flex; }
+  .pv-spec-pill {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    min-width: 110px;
+  }
+  .pv-spec-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .pv-spec-val {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Franja de confianza operativa (sin local físico) */
+  .trust-ops-strip {
+    max-width: 1220px;
+    margin: 34px auto 0;
+    padding: 0 24px;
+  }
+  .trust-ops-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 22px;
+    border-radius: 16px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .trust-ops-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .trust-ops-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(201,163,90,.16);
+    color: var(--gold-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .trust-ops-item h4 {
+    margin: 0 0 3px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .trust-ops-item p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    .trust-ops-strip { padding: 0 12px; }
+    .trust-ops-grid { grid-template-columns: 1fr; padding: 18px 16px; }
+  }
 </style>
 
 <noscript><style>
@@ -2904,7 +3107,7 @@
   <div class="home-quiz-copy">
     <span class="home-quiz-eyebrow">✦ Asesor Olfativo · 30 segundos</span>
     <h3>¿No sabés qué perfume va con vos?</h3>
-    <p>Respondé 4 preguntas rápidas y te recomendamos fragancias originales (en frasco o decant) según tu estilo y ocasión.</p>
+    <p>Respondé 5 preguntas rápidas y te recomendamos las 3 mejores fragancias originales (en frasco o decant) según tu estilo.</p>
   </div>
   <a href="#quiz" class="home-quiz-cta">Hacer el test &rarr;</a>
 </section>
@@ -2940,6 +3143,32 @@
 </section>
 <div id="brandSectionsWrap"></div>
 
+<section class="trust-ops-strip" aria-label="Cómo comprás en Igris Perfumería">
+  <div class="trust-ops-grid">
+    <div class="trust-ops-item">
+      <div class="trust-ops-icon" aria-hidden="true">✓</div>
+      <div>
+        <h4>100% originales y verificados</h4>
+        <p>Trabajamos exclusivamente con fragancias árabes originales, cerradas de origen y decants fraccionados al momento.</p>
+      </div>
+    </div>
+    <div class="trust-ops-item">
+      <div class="trust-ops-icon" aria-hidden="true">✦</div>
+      <div>
+        <h4>Embalaje protegido</h4>
+        <p>Cada frasco y decant sale bien resguardado para que llegue impecable a cualquier punto de AMBA o del interior.</p>
+      </div>
+    </div>
+    <div class="trust-ops-item">
+      <div class="trust-ops-icon" aria-hidden="true">✆</div>
+      <div>
+        <h4>Asesoramiento directo</h4>
+        <p>Tienda online con atención personalizada por WhatsApp: coordinamos envíos y te ayudamos a elegir sin compromiso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="site-seo-footer">
   <h2>Igris Perfumería — Perfumes Árabes 100% Originales</h2>
   <p>Catálogo online de fragancias árabes originales en Argentina. Aboná por transferencia, efectivo o en 3 cuotas con tarjeta y hacé tu pedido directo por WhatsApp.</p>
@@ -2968,6 +3197,7 @@
       <div class="pv-price-box">
         <div class="pv-price" id="pvPrice">$0.000</div>
       </div>
+      <div class="pv-quick-specs" id="pvQuickSpecs"></div>
       <div class="pv-description">
         <h3>Descripción</h3>
         <p id="pvDescription">Contenido: 100ML.</p>
@@ -3039,16 +3269,31 @@
   <div class="quiz-card" id="quizCard">
     <span class="quiz-eyebrow">✦ Asesor Olfativo IGRIS</span>
     <h2>Descubrí tu familia olfativa</h2>
-    <p class="quiz-sub">4 preguntas rápidas para encontrar perfumes árabes originales pensados para tu estilo.</p>
+    <p class="quiz-sub">5 preguntas rápidas para encontrar las 3 mejores opciones de nuestro catálogo según tu estilo.</p>
     <div id="quizStepContainer"></div>
     <div id="quizResultContainer" style="display:none"></div>
   </div>
 </div><!-- /quizView -->
 
 
+<div class="quiz-float-card" id="quizFloatCard" role="region" aria-label="Test de familia olfativa">
+  <div class="quiz-float-top">
+    <div>
+      <span class="quiz-float-eyebrow">✦ Test de 30 seg</span>
+      <p class="quiz-float-title">¿Te ayudamos a elegir tu perfume?</p>
+    </div>
+    <button type="button" class="quiz-float-close" id="quizFloatClose" aria-label="Cerrar sugerencia">&times;</button>
+  </div>
+  <p class="quiz-float-desc">Respondé 5 preguntas y te mostramos las 3 mejores opciones para vos.</p>
+  <div class="quiz-float-actions">
+    <a href="#quiz" class="quiz-float-cta" id="quizFloatCta">Hacer el test &rarr;</a>
+    <button type="button" class="quiz-float-skip" id="quizFloatSkip">Ahora no</button>
+  </div>
+</div>
+
 <script src="catalogo-01.js?v=20261211-decants-v2"></script>
 <script src="catalogo-02.js?v=20261211-decants-v2"></script>
-<script src="catalogo-sync.js?v=20270102-stage2"></script>
+<script src="catalogo-sync.js?v=20270103-stage3"></script>
 <script>
   /* =========================================================================
      GUÍA RÁPIDA — Marcas Populares y secciones por marca
@@ -4551,11 +4796,42 @@
   };
   renderPackSuggestions();
 
-  /* ---- QUIZ OLFATIVO ("DESCUBRÍ TU AROMA") ---- */
+  /* ---- QUIZ OLFATIVO ("DESCUBRÍ TU AROMA") — 5 PREGUNTAS + 3 RECOMENDACIONES ---- */
+  function detectProductGender(p) {
+    const t = normalizeSearch(`${p.name || ""} ${p.summary || ""}`);
+    const femaleKws = [
+      "femme", "mujer", "donna", "her confession", "yara", "delilah", "mayar", "haya",
+      "ajwad", "sabah al ward", "durrat", "eclaire", "noble blush", "hawas diva",
+      "hawas for her", "so candid", "la voie", "chants", "leonie", "reyna", "yum yum",
+      "candee", "femenin", "para mujer", "maleka", "quimah"
+    ];
+    const maleKws = [
+      "homme", "men", "uomo", "his confession", "asad", "salvo", "alpine", "dark door",
+      "hawas black", "hawas ice", "hawas kobra", "hawas malibu", "hawas tropical",
+      "hawas verde", "hawas chrome", "hawas clasico", "hawas elixir", "hawas fire",
+      "nitro", "turathi", "supremacy", "cdn intense", "cdn iconic", "cdn urban",
+      "checkmate king", "glacier", "jean lowe", "stallion uomo", "hombre", "masculin",
+      "para hombre", "kingdom men", "fakhar black", "fakar black", "summit", "bharara king",
+      "rey de reyes", "club de nuit intense", "9pm", "9 am dive", "9am dive"
+    ];
+    if (femaleKws.some(k => t.includes(k))) return "femenino";
+    if (maleKws.some(k => t.includes(k))) return "masculino";
+    return "unisex";
+  }
+
   const QUIZ_QUESTIONS = [
     {
+      id: "gender",
+      title: "1. ¿Qué estilo de fragancia buscás?",
+      options: [
+        { val: "masculino", label: "Masculino", desc: "Incluye fragancias masculinas y unisex que van perfecto." },
+        { val: "femenino", label: "Femenino", desc: "Incluye fragancias femeninas y unisex que van perfecto." },
+        { val: "unisex", label: "Unisex / Me da igual", desc: "Explorá todo el catálogo sin filtro de género." }
+      ]
+    },
+    {
       id: "occasion",
-      title: "1. ¿Cuándo lo vas a usar más?",
+      title: "2. ¿Cuándo lo vas a usar más?",
       options: [
         { val: "dia", label: "Día a día / Oficina", desc: "Versátil, prolijo y fácil de llevar todos los días." },
         { val: "noche", label: "Salidas y noche", desc: "Con presencia, seductor y pensado para destacar." },
@@ -4565,7 +4841,7 @@
     },
     {
       id: "family",
-      title: "2. ¿Qué sensación aromática te atrae más?",
+      title: "3. ¿Qué sensación aromática te atrae más?",
       options: [
         { val: "fresco", label: "Fresco, limpio y cítrico", desc: "Bergamota, limón, menta o notas acuáticas." },
         { val: "dulce", label: "Dulce, vainilla o gourmand", desc: "Vainilla, caramelo, cacao o crema cálida." },
@@ -4575,7 +4851,7 @@
     },
     {
       id: "intensity",
-      title: "3. ¿Qué intensidad buscás?",
+      title: "4. ¿Qué intensidad buscás?",
       options: [
         { val: "suave", label: "Suave y equilibrado", desc: "Que acompañe sin invadir." },
         { val: "medio", label: "Que se note bien", desc: "Buen balance entre frescura y duración." },
@@ -4584,7 +4860,7 @@
     },
     {
       id: "format",
-      title: "4. ¿Cómo preferís empezar?",
+      title: "5. ¿Cómo preferís empezar?",
       options: [
         { val: "decant", label: "Probar primero en decant (5 o 10 ml)", desc: "Ideal para testear en tu piel antes del frasco." },
         { val: "frasco", label: "Ir directo al frasco entero", desc: "Busco mi próximo perfume titular." },
@@ -4617,6 +4893,8 @@
 
   function showQuiz() {
     hideAllViews();
+    const fc = document.getElementById("quizFloatCard");
+    if (fc) fc.classList.remove("open");
     document.title = "Descubrí tu aroma — Test Olfativo | Igris Perfumería";
     const qv = document.getElementById("quizView");
     if (qv) qv.style.display = "block";
@@ -4665,10 +4943,17 @@
 
   function scoreProductForQuiz(p, ans) {
     let score = 0;
-    if (productMatchesFamily(p, ans.family)) score += 5;
+    const g = detectProductGender(p);
+    if (ans.gender === "masculino" && g === "masculino") score += 2;
+    if (ans.gender === "femenino" && g === "femenino") score += 2;
+    if (g === "unisex") score += 1;
+
+    if (productMatchesFamily(p, ans.family)) score += 6;
     const txt = normalizeSearch([
       ...(p.accords || []),
-      p.summary || ""
+      ...(p.notes ? [...(p.notes.top || []), ...(p.notes.heart || []), ...(p.notes.base || [])] : []),
+      p.summary || "",
+      p.name || ""
     ].join(" "));
     if (ans.occasion === "calor" && (txt.includes("verano") || txt.includes("fresco") || txt.includes("citric") || txt.includes("acuatic"))) score += 3;
     if (ans.occasion === "frio" && (txt.includes("invierno") || txt.includes("calid") || txt.includes("vainilla") || txt.includes("especi") || txt.includes("ambar"))) score += 3;
@@ -4677,7 +4962,7 @@
     if (ans.intensity === "fuerte" && (txt.includes("elixir") || txt.includes("intense") || txt.includes("oud") || txt.includes("ambar") || txt.includes("especi"))) score += 2;
     if (ans.intensity === "suave" && (txt.includes("fresco") || txt.includes("limpio") || txt.includes("floral") || txt.includes("citric"))) score += 2;
     const hasDecant = DECANTS_CATALOG.some(d => d.brand === p.brand && d.name === p.name);
-    if (ans.format === "decant" && hasDecant) score += 4;
+    if (ans.format === "decant" && hasDecant) score += 3;
     if (ans.format === "ambos" && hasDecant) score += 1;
     if (p.img) score += 1;
     return score;
@@ -4689,11 +4974,19 @@
     const fam = quizAnswers.family || "fresco";
     const prof = QUIZ_PROFILES[fam] || QUIZ_PROFILES.fresco;
 
-    const candidates = Object.values(PRODUCTS_BY_SLUG)
-      .filter(p => !p.sinStock)
+    // Evalúa TODOS los perfumes en stock del catálogo completo
+    const eligible = Object.values(PRODUCTS_BY_SLUG).filter(p => {
+      if (p.sinStock) return false;
+      const g = detectProductGender(p);
+      if (quizAnswers.gender === "masculino") return g === "masculino" || g === "unisex";
+      if (quizAnswers.gender === "femenino") return g === "femenino" || g === "unisex";
+      return true;
+    });
+
+    const candidates = eligible
       .map(p => ({ p, score: scoreProductForQuiz(p, quizAnswers) }))
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 4)
+      .sort((a, b) => (b.score - a.score) || a.p.name.localeCompare(b.p.name, "es"))
+      .slice(0, 3)
       .map(x => x.p);
 
     resEl.innerHTML = `
@@ -4767,6 +5060,69 @@
   const qvBack = document.getElementById("qvBack");
   if (qvBack) qvBack.addEventListener("click", (e) => { e.preventDefault(); window.location.hash = ""; });
 
+  /* ---- TARJETA FLOTANTE DISCRETA DEL QUIZ ---- */
+  (function initQuizFloat() {
+    const card = document.getElementById("quizFloatCard");
+    const closeBtn = document.getElementById("quizFloatClose");
+    const skipBtn = document.getElementById("quizFloatSkip");
+    const ctaBtn = document.getElementById("quizFloatCta");
+    if (!card) return;
+
+    function dismiss() {
+      card.classList.remove("open");
+      try { sessionStorage.setItem("igris_quiz_float_dismissed", "1"); } catch (e) {}
+    }
+    if (closeBtn) closeBtn.addEventListener("click", dismiss);
+    if (skipBtn) skipBtn.addEventListener("click", dismiss);
+    if (ctaBtn) ctaBtn.addEventListener("click", dismiss);
+
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem("igris_quiz_float_dismissed") === "1"; } catch (e) {}
+    if (!dismissed && (!window.location.hash || window.location.hash === "#")) {
+      setTimeout(() => {
+        if (!window.location.hash || window.location.hash === "#") {
+          card.classList.add("open");
+        }
+      }, 2000);
+    }
+  })();
+
+  /* ---- DATOS ESCANEABLES EN FICHA DE PRODUCTO (ETAPA 3) ---- */
+  function renderProductQuickSpecs(product) {
+    const el = document.getElementById("pvQuickSpecs");
+    if (!el || !product) return;
+    const pills = [];
+    if (product.accords && product.accords.length) {
+      const top2 = product.accords.slice(0, 2).map(a => a.charAt(0).toUpperCase() + a.slice(1)).join(" · ");
+      pills.push({ label: "Perfil", val: top2 });
+    }
+    const txt = normalizeSearch(`${(product.accords || []).join(" ")} ${product.summary || ""} ${product.name || ""}`);
+    let occasion = "Uso diario / Versátil";
+    if (txt.includes("noche") || txt.includes("salidas") || txt.includes("elixir")) occasion = "Noche y salidas";
+    else if (txt.includes("verano") || txt.includes("calor") || txt.includes("acuatic")) occasion = "Clima cálido / Día";
+    else if (txt.includes("invierno") || txt.includes("frio") || txt.includes("calid")) occasion = "Clima fresco / Noche";
+    pills.push({ label: "Ocasión", val: occasion });
+
+    let intensity = "Equilibrada";
+    if (txt.includes("elixir") || txt.includes("intense") || txt.includes("oud") || txt.includes("ambar")) intensity = "Intensa";
+    else if (txt.includes("fresco") || txt.includes("citric") || txt.includes("acuatic")) intensity = "Fresca / Media";
+    pills.push({ label: "Estela", val: intensity });
+
+    pills.push({ label: "Presentación", val: `${product.ml || 100} ml` });
+
+    el.innerHTML = pills.map(it =>
+      `<div class="pv-spec-pill"><span class="pv-spec-label">${it.label}</span><span class="pv-spec-val">${it.val}</span></div>`
+    ).join("");
+    el.classList.add("show");
+  }
+
+  const _origShowProduct = showProduct;
+  showProduct = function(slug) {
+    _origShowProduct(slug);
+    const p = PRODUCTS_BY_SLUG[slug];
+    if (p) renderProductQuickSpecs(p);
+  };
+
   const _origRefreshUI = window.__IGRIS_REFRESH_UI;
   window.__IGRIS_REFRESH_UI = function() {
     if (typeof _origRefreshUI === "function") _origRefreshUI();
@@ -4776,7 +5132,7 @@
     }
   };
 
-  window.addEventListener("pageshow", playBrandIntro);
+    window.addEventListener("pageshow", playBrandIntro);
 </script>
 
 
