@@ -2326,6 +2326,409 @@
     }
     #ofertas .xmas-deals-head h3 { font-size: 26px; }
   }
+
+  /* ---------- ETAPA 2: FILTROS RÁPIDOS, QUIZ OLFATIVO Y PACK ---------- */
+  .brand-card.has-discount .price-cash-box {
+    padding: 9px 12px;
+  }
+  .brand-card.has-discount .price-old-row {
+    margin-bottom: 6px;
+  }
+
+  /* Barra de filtros rápidos */
+  .quick-filters-wrap {
+    max-width: 1220px;
+    margin: 22px auto 6px;
+    padding: 0 24px;
+  }
+  .quick-filters-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .quick-filters-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .qf-chip {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .qf-chip:hover {
+    border-color: var(--gold-deep);
+    color: var(--gold-deep);
+  }
+  .qf-chip.active {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: #fff8eb;
+  }
+  .filtered-results-section {
+    max-width: 1220px;
+    margin: 14px auto 24px;
+    padding: 0 24px;
+    display: none;
+  }
+  .filtered-results-section.show { display: block; }
+  .filtered-results-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .filtered-results-head h3 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .filtered-clear-btn {
+    border: none;
+    background: none;
+    color: var(--gold-deep);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* Banner de invitación al Quiz en el Inicio */
+  .home-quiz-banner {
+    max-width: 1220px;
+    margin: 14px auto 6px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffaf0 0%, #f7efe0 100%);
+    border: 1.5px solid var(--gold);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .home-quiz-copy { flex: 1 1 320px; }
+  .home-quiz-eyebrow {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 4px;
+  }
+  .home-quiz-banner h3 {
+    margin: 0 0 4px;
+    font-family: 'Cormorant', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .home-quiz-banner p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .home-quiz-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: var(--charcoal);
+    color: #fff8eb;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    white-space: nowrap;
+  }
+  .home-quiz-cta:hover {
+    background: var(--gold-deep);
+    border-color: var(--gold-deep);
+    transform: translateY(-2px);
+  }
+
+  /* Sugerencias "Completá tu pack" en Decants */
+  .pack-suggest-box {
+    display: none;
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: #fffaf0;
+    border: 1px dashed var(--gold-deep);
+  }
+  .pack-suggest-box.show { display: block; }
+  .pack-suggest-head {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .pack-suggest-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pack-suggest-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .pack-suggest-pill:hover {
+    border-color: var(--gold-deep);
+    color: var(--gold-deep);
+  }
+
+  /* ---------- VISTA QUIZ OLFATIVO ---------- */
+  .quiz-view {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+    animation: fadeSlideIn .4s ease;
+  }
+  .quiz-card {
+    background: var(--panel);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    padding: 32px 28px;
+    box-shadow: 0 12px 32px rgba(26,22,19,.07);
+  }
+  .quiz-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 6px;
+  }
+  .quiz-card h2 {
+    margin: 0 0 8px;
+    font-family: 'Cormorant', serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .quiz-sub {
+    margin: 0 0 22px;
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .quiz-progress-wrap {
+    margin-bottom: 24px;
+  }
+  .quiz-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .quiz-progress-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line-soft);
+    overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    width: 25%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-deep));
+    transition: width .25s ease;
+  }
+  .quiz-q-title {
+    margin: 0 0 16px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .quiz-opt-btn {
+    text-align: left;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .quiz-opt-btn:hover {
+    border-color: var(--gold-deep);
+    background: #fffaf0;
+    transform: translateY(-2px);
+  }
+  .quiz-opt-btn strong {
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .quiz-opt-btn span {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .quiz-nav-row {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .quiz-back-step {
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .quiz-result-banner {
+    background: linear-gradient(135deg, #2a2420 0%, #3d332a 60%, #5c2a2a 100%);
+    color: #fff8eb;
+    border-radius: 16px;
+    border: 1.5px solid var(--gold);
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .quiz-result-banner h3 {
+    margin: 4px 0 8px;
+    font-family: 'Cormorant', serif;
+    font-size: 32px;
+    color: #ffffff;
+  }
+  .quiz-result-banner p {
+    margin: 0;
+    font-size: 14px;
+    color: #f3e8d4;
+    line-height: 1.5;
+  }
+  .quiz-recs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .quiz-rec-card {
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .quiz-rec-card.top-match {
+    border-color: var(--gold-deep);
+    box-shadow: 0 10px 24px rgba(168,130,63,.16);
+  }
+  .quiz-rec-head {
+    position: relative;
+    height: 180px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .quiz-rec-head img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 14px;
+  }
+  .quiz-match-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--charcoal);
+    color: #fff8eb;
+    border: 1px solid var(--gold);
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .quiz-rec-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .quiz-rec-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 6px;
+  }
+  .quiz-rec-btn {
+    flex: 1;
+    text-align: center;
+    padding: 9px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--gold-deep);
+    background: var(--gold-deep);
+    color: #fff;
+  }
+  .quiz-rec-btn.secondary {
+    background: var(--panel);
+    color: var(--gold-deep);
+  }
+  .quiz-rec-btn.secondary:hover {
+    background: var(--gold-deep);
+    color: #fff;
+  }
+  @media (max-width: 760px) {
+    .quick-filters-wrap, .filtered-results-section { padding: 0 12px; }
+    .home-quiz-banner { margin: 14px 12px 6px; padding: 18px 16px; }
+    .home-quiz-banner h3 { font-size: 22px; }
+    .quiz-view { padding: 18px 12px 48px; }
+    .quiz-card { padding: 22px 16px; }
+    .quiz-card h2 { font-size: 28px; }
+    .quiz-options, .quiz-recs-grid { grid-template-columns: 1fr; }
+  }
 </style>
 
 <noscript><style>
@@ -2410,6 +2813,7 @@
     <li><a href="#" class="active" id="navHomeLink">Árabes</a></li>
     <li><a href="#decants" id="navDecantsLink">Decants (5 y 10 ml)</a></li>
     <li><a href="#ofertas" class="nav-xmas-link" id="navOffersLink">Ofertas</a></li>
+    <li><a href="#quiz" id="navQuizLink">Descubrí tu aroma</a></li>
   </ul>
 </nav>
 
@@ -2496,6 +2900,15 @@
   <a href="#decants" class="home-decants-cta">Ver Decants &rarr;</a>
 </section>
 
+<section class="home-quiz-banner" aria-label="Test de familia olfativa">
+  <div class="home-quiz-copy">
+    <span class="home-quiz-eyebrow">✦ Asesor Olfativo · 30 segundos</span>
+    <h3>¿No sabés qué perfume va con vos?</h3>
+    <p>Respondé 4 preguntas rápidas y te recomendamos fragancias originales (en frasco o decant) según tu estilo y ocasión.</p>
+  </div>
+  <a href="#quiz" class="home-quiz-cta">Hacer el test &rarr;</a>
+</section>
+
 <section class="brands-popular">
   <h3>Marcas Principales</h3>
   <div class="brands-scroll-wrap">
@@ -2507,6 +2920,24 @@
      a partir de BRAND_SECTIONS (ver más abajo) para que sea fácil agregar,
      quitar o reordenar marcas sin tocar HTML a mano. -->
 
+<div class="quick-filters-wrap">
+  <div class="quick-filters-bar" id="homeQuickFilters" role="group" aria-label="Filtros rápidos">
+    <span class="quick-filters-label">Explorar:</span>
+    <button type="button" class="qf-chip active" data-filter="all">Todos</button>
+    <button type="button" class="qf-chip" data-filter="instock">En stock ahora</button>
+    <button type="button" class="qf-chip" data-filter="fresco">Fresco / Cítrico</button>
+    <button type="button" class="qf-chip" data-filter="dulce">Dulce / Vainilla</button>
+    <button type="button" class="qf-chip" data-filter="amaderado">Amaderado / Especiado</button>
+    <button type="button" class="qf-chip" data-filter="floral">Floral / Frutal</button>
+  </div>
+</div>
+<section class="filtered-results-section" id="filteredHomeSection">
+  <div class="filtered-results-head">
+    <h3 id="filteredHomeTitle">Resultados</h3>
+    <button type="button" class="filtered-clear-btn" id="filteredClearBtn">Ver catálogo por marca</button>
+  </div>
+  <div class="brand-grid" id="filteredHomeGrid"></div>
+</section>
 <div id="brandSectionsWrap"></div>
 
 <footer class="site-seo-footer">
@@ -2518,6 +2949,7 @@
     <a href="https://www.instagram.com/igris.perfumeria?stkn=bXdib2NudnpveDNq&amp;utm_source=qr" target="_blank" rel="noopener">Instagram @igris.perfumeria</a>
     <a href="#decants">Decants (Pack Descubrimiento)</a>
     <a href="#ofertas">Ofertas</a>
+    <a href="#quiz">Descubrí tu aroma</a>
   </div>
 </footer>
 </div><!-- /homeView -->
@@ -2594,13 +3026,29 @@
     </div>
     <button type="button" class="decants-pack-cta" id="decantsOpenCartBtn">Ver mi pack en el carrito</button>
   </div>
+  <div class="pack-suggest-box" id="packSuggestBox">
+    <div class="pack-suggest-head" id="packSuggestHead">Completá tu pack sumando una de estas opciones:</div>
+    <div class="pack-suggest-list" id="packSuggestList"></div>
+  </div>
   <div class="brand-grid" id="decantsGrid"></div>
 </div><!-- /decantsView -->
+<div id="quizView" class="quiz-view" style="display:none">
+  <div class="pv-back-wrap">
+    <a href="#" id="qvBack" class="pv-back">&larr; Volver al inicio</a>
+  </div>
+  <div class="quiz-card" id="quizCard">
+    <span class="quiz-eyebrow">✦ Asesor Olfativo IGRIS</span>
+    <h2>Descubrí tu familia olfativa</h2>
+    <p class="quiz-sub">4 preguntas rápidas para encontrar perfumes árabes originales pensados para tu estilo.</p>
+    <div id="quizStepContainer"></div>
+    <div id="quizResultContainer" style="display:none"></div>
+  </div>
+</div><!-- /quizView -->
 
 
 <script src="catalogo-01.js?v=20261211-decants-v2"></script>
 <script src="catalogo-02.js?v=20261211-decants-v2"></script>
-<script src="catalogo-sync.js?v=20270101-stage1"></script>
+<script src="catalogo-sync.js?v=20270102-stage2"></script>
 <script>
   /* =========================================================================
      GUÍA RÁPIDA — Marcas Populares y secciones por marca
@@ -3118,6 +3566,8 @@
     productView.style.display = "none";
     brandView.style.display = "none";
     if (decantsView) decantsView.style.display = "none";
+    const qv = document.getElementById("quizView");
+    if (qv) qv.style.display = "none";
   }
 
   function showProduct(slug) {
@@ -3330,13 +3780,16 @@
     const links = [
       document.getElementById("navHomeLink"),
       document.getElementById("navDecantsLink"),
-      document.getElementById("navOffersLink")
+      document.getElementById("navOffersLink"),
+      document.getElementById("navQuizLink")
     ];
     links.forEach(el => el && el.classList.remove("active"));
     if (hash === "#decants") {
       links[1] && links[1].classList.add("active");
     } else if (hash === "#ofertas") {
       links[2] && links[2].classList.add("active");
+    } else if (hash === "#quiz") {
+      links[3] && links[3].classList.add("active");
     } else {
       links[0] && links[0].classList.add("active");
     }
@@ -3353,6 +3806,8 @@
       showOffers();
     } else if (hash === "#decants") {
       showDecants();
+    } else if (hash === "#quiz") {
+      showQuiz();
     } else {
       showHome();
     }
@@ -3980,6 +4435,347 @@
     void wrap.offsetWidth; // fuerza reflow para poder re-disparar la animación
     wrap.classList.add("intro-play");
   }
+  
+  /* =========================================================================
+     ETAPA 2: FILTROS RÁPIDOS + COMPLETÁ TU PACK + QUIZ OLFATIVO
+     ========================================================================= */
+  const FAMILY_KEYWORDS = {
+    fresco: ["citrico", "cítrico", "fresco", "acuatico", "acuático", "ozonico", "ozónico", "marina", "bergamota", "limon", "limón", "pomelo", "menta", "verde", "aromatico", "aromático"],
+    dulce: ["dulce", "avainillado", "vainilla", "caramelo", "praline", "praliné", "cacao", "chocolate", "miel", "gourmand", "azucar", "azúcar", "toffee", "crema", "coco"],
+    amaderado: ["amaderado", "oud", "cuero", "ahumado", "tabaco", "especiado", "calido especiado", "cálido especiado", "ambar", "ámbar", "pachuli", "pachulí", "cedro", "sandalo", "sándalo", "canela", "cardamomo"],
+    floral: ["floral", "rosa", "rosas", "jazmin", "jazmín", "afrutado", "afrutados", "frutal", "peonia", "peonía", "lichi", "manzana", "durazno", "frambuesa", "cereza", "atalcado", "almizclado"]
+  };
+
+  function productMatchesFamily(p, fam) {
+    const text = normalizeSearch([
+      ...(p.accords || []),
+      ...(p.notes ? [...(p.notes.top || []), ...(p.notes.heart || []), ...(p.notes.base || [])] : []),
+      p.summary || "",
+      p.name || ""
+    ].join(" "));
+    const kws = FAMILY_KEYWORDS[fam] || [];
+    return kws.some(kw => text.includes(normalizeSearch(kw)));
+  }
+
+  let activeHomeFilter = "all";
+  function applyHomeFilter(filterKey) {
+    activeHomeFilter = filterKey || "all";
+    const bar = document.getElementById("homeQuickFilters");
+    const sec = document.getElementById("filteredHomeSection");
+    const grid = document.getElementById("filteredHomeGrid");
+    const title = document.getElementById("filteredHomeTitle");
+    const bsw = document.getElementById("brandSectionsWrap");
+    if (!bar || !sec || !grid || !bsw) return;
+
+    bar.querySelectorAll(".qf-chip").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.filter === activeHomeFilter);
+    });
+
+    if (activeHomeFilter === "all") {
+      sec.classList.remove("show");
+      bsw.style.display = "";
+      return;
+    }
+
+    const allProds = Object.values(PRODUCTS_BY_SLUG);
+    let list = [];
+    let label = "";
+    if (activeHomeFilter === "instock") {
+      list = allProds.filter(p => !p.sinStock);
+      label = `Disponibles ahora (${list.length})`;
+    } else {
+      list = allProds.filter(p => !p.sinStock && productMatchesFamily(p, activeHomeFilter));
+      const names = {
+        fresco: "Fresco / Cítrico",
+        dulce: "Dulce / Vainilla",
+        amaderado: "Amaderado / Especiado",
+        floral: "Floral / Frutal"
+      };
+      label = `${names[activeHomeFilter] || activeHomeFilter} en stock (${list.length})`;
+    }
+
+    title.textContent = label;
+    grid.innerHTML = list.length
+      ? list.map(productCardHTML).join("")
+      : `<p class="cart-empty" style="grid-column:1/-1">No encontramos fragancias en stock para este filtro por el momento.</p>`;
+    bsw.style.display = "none";
+    sec.classList.add("show");
+  }
+
+  const homeQuickFiltersEl = document.getElementById("homeQuickFilters");
+  if (homeQuickFiltersEl) {
+    homeQuickFiltersEl.addEventListener("click", (e) => {
+      const chip = e.target.closest(".qf-chip");
+      if (!chip) return;
+      applyHomeFilter(chip.dataset.filter);
+    });
+  }
+  const filteredClearBtn = document.getElementById("filteredClearBtn");
+  if (filteredClearBtn) {
+    filteredClearBtn.addEventListener("click", () => applyHomeFilter("all"));
+  }
+
+  /* ---- COMPLETÁ TU PACK EN DECANTS ---- */
+  function renderPackSuggestions() {
+    const box = document.getElementById("packSuggestBox");
+    const head = document.getElementById("packSuggestHead");
+    const listEl = document.getElementById("packSuggestList");
+    if (!box || !head || !listEl) return;
+    const decantQty = cart.reduce((s, it) => s + (it.isDecant ? it.qty : 0), 0);
+    const bottleQty = cart.reduce((s, it) => s + (!it.isDecant ? it.qty : 0), 0);
+    if (decantQty > 0 && decantQty < 3 && bottleQty === 0) {
+      const inCartSlugs = new Set(cart.map(it => it.slug));
+      const picks = DECANTS_CATALOG.filter(d => !inCartSlugs.has(d.slug5) && !inCartSlugs.has(d.slug10)).slice(0, 4);
+      const faltan = 3 - decantQty;
+      head.textContent = `Te falta${faltan > 1 ? "n" : ""} ${faltan} para completar tu Pack Descubrimiento — sumá rápido en 5 ml:`;
+      listEl.innerHTML = picks.map(d =>
+        `<button type="button" class="pack-suggest-pill" data-dslug="${d.slug5}">+ ${d.name} (${pesoPrice(d.p5)})</button>`
+      ).join("");
+      box.classList.add("show");
+    } else {
+      box.classList.remove("show");
+    }
+  }
+  const packSuggestListEl = document.getElementById("packSuggestList");
+  if (packSuggestListEl) {
+    packSuggestListEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pack-suggest-pill");
+      if (!btn) return;
+      addDecantToCart(btn.dataset.dslug);
+    });
+  }
+  const _origUpdateDecantsPackBar = updateDecantsPackBar;
+  updateDecantsPackBar = function() {
+    _origUpdateDecantsPackBar();
+    renderPackSuggestions();
+  };
+  renderPackSuggestions();
+
+  /* ---- QUIZ OLFATIVO ("DESCUBRÍ TU AROMA") ---- */
+  const QUIZ_QUESTIONS = [
+    {
+      id: "occasion",
+      title: "1. ¿Cuándo lo vas a usar más?",
+      options: [
+        { val: "dia", label: "Día a día / Oficina", desc: "Versátil, prolijo y fácil de llevar todos los días." },
+        { val: "noche", label: "Salidas y noche", desc: "Con presencia, seductor y pensado para destacar." },
+        { val: "calor", label: "Días de calor / Verano", desc: "Refrescante, liviano y con buena vibra." },
+        { val: "frio", label: "Clima fresco / Invierno", desc: "Envolvente, cálido y reconfortante." }
+      ]
+    },
+    {
+      id: "family",
+      title: "2. ¿Qué sensación aromática te atrae más?",
+      options: [
+        { val: "fresco", label: "Fresco, limpio y cítrico", desc: "Bergamota, limón, menta o notas acuáticas." },
+        { val: "dulce", label: "Dulce, vainilla o gourmand", desc: "Vainilla, caramelo, cacao o crema cálida." },
+        { val: "amaderado", label: "Amaderado, especiado o intenso", desc: "Maderas, ámbar, especias cálidas o cuero." },
+        { val: "floral", label: "Floral, frutal o elegante", desc: "Rosas, flores blancas, manzana, lichi o frutos rojos." }
+      ]
+    },
+    {
+      id: "intensity",
+      title: "3. ¿Qué intensidad buscás?",
+      options: [
+        { val: "suave", label: "Suave y equilibrado", desc: "Que acompañe sin invadir." },
+        { val: "medio", label: "Que se note bien", desc: "Buen balance entre frescura y duración." },
+        { val: "fuerte", label: "Potente y duradero", desc: "Estela marcada que deje huella." }
+      ]
+    },
+    {
+      id: "format",
+      title: "4. ¿Cómo preferís empezar?",
+      options: [
+        { val: "decant", label: "Probar primero en decant (5 o 10 ml)", desc: "Ideal para testear en tu piel antes del frasco." },
+        { val: "frasco", label: "Ir directo al frasco entero", desc: "Busco mi próximo perfume titular." },
+        { val: "ambos", label: "Ver ambas opciones", desc: "Mostrame lo mejor en frasco y decant." }
+      ]
+    }
+  ];
+
+  const QUIZ_PROFILES = {
+    fresco: {
+      title: "Perfil Fresco & Cítrico",
+      desc: "Te van las fragancias limpias, energizantes y versátiles que funcionan increíble en clima cálido, oficina y uso diario."
+    },
+    dulce: {
+      title: "Perfil Dulce & Gourmand",
+      desc: "Disfrutás los aromas envolventes con vainilla, caramelo o notas cremosas que generan cumplidos al instante."
+    },
+    amaderado: {
+      title: "Perfil Amaderado & Especiado",
+      desc: "Te identificás con perfumes con carácter, profundidad, maderas nobles, ámbar y especias cálidas."
+    },
+    floral: {
+      title: "Perfil Floral & Frutal",
+      desc: "Preferís aromas luminosos, jugosos y elegantes que combinan frutas vibrantes con flores modernas."
+    }
+  };
+
+  let quizStep = 0;
+  let quizAnswers = {};
+
+  function showQuiz() {
+    hideAllViews();
+    document.title = "Descubrí tu aroma — Test Olfativo | Igris Perfumería";
+    const qv = document.getElementById("quizView");
+    if (qv) qv.style.display = "block";
+    renderQuizStep();
+    window.scrollTo(0, 0);
+  }
+
+  function renderQuizStep() {
+    const stepEl = document.getElementById("quizStepContainer");
+    const resEl = document.getElementById("quizResultContainer");
+    if (!stepEl || !resEl) return;
+
+    if (quizStep >= QUIZ_QUESTIONS.length) {
+      stepEl.style.display = "none";
+      resEl.style.display = "block";
+      renderQuizResults();
+      return;
+    }
+
+    resEl.style.display = "none";
+    stepEl.style.display = "block";
+    const q = QUIZ_QUESTIONS[quizStep];
+    const pct = Math.round(((quizStep + 1) / QUIZ_QUESTIONS.length) * 100);
+    stepEl.innerHTML = `
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-meta">
+          <span>Paso ${quizStep + 1} de ${QUIZ_QUESTIONS.length}</span>
+          <span>${pct}%</span>
+        </div>
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+      </div>
+      <h3 class="quiz-q-title">${q.title}</h3>
+      <div class="quiz-options">
+        ${q.options.map(opt => `
+          <button type="button" class="quiz-opt-btn" data-val="${opt.val}">
+            <strong>${opt.label}</strong>
+            <span>${opt.desc}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="quiz-nav-row">
+        ${quizStep > 0 ? '<button type="button" class="quiz-back-step" id="quizPrevStep">&larr; Pregunta anterior</button>' : '<span></span>'}
+      </div>
+    `;
+  }
+
+  function scoreProductForQuiz(p, ans) {
+    let score = 0;
+    if (productMatchesFamily(p, ans.family)) score += 5;
+    const txt = normalizeSearch([
+      ...(p.accords || []),
+      p.summary || ""
+    ].join(" "));
+    if (ans.occasion === "calor" && (txt.includes("verano") || txt.includes("fresco") || txt.includes("citric") || txt.includes("acuatic"))) score += 3;
+    if (ans.occasion === "frio" && (txt.includes("invierno") || txt.includes("calid") || txt.includes("vainilla") || txt.includes("especi") || txt.includes("ambar"))) score += 3;
+    if (ans.occasion === "noche" && (txt.includes("noche") || txt.includes("salidas") || txt.includes("intenso") || txt.includes("elixir") || txt.includes("dulce"))) score += 3;
+    if (ans.occasion === "dia" && (txt.includes("diario") || txt.includes("oficina") || txt.includes("versatil") || txt.includes("fresco"))) score += 3;
+    if (ans.intensity === "fuerte" && (txt.includes("elixir") || txt.includes("intense") || txt.includes("oud") || txt.includes("ambar") || txt.includes("especi"))) score += 2;
+    if (ans.intensity === "suave" && (txt.includes("fresco") || txt.includes("limpio") || txt.includes("floral") || txt.includes("citric"))) score += 2;
+    const hasDecant = DECANTS_CATALOG.some(d => d.brand === p.brand && d.name === p.name);
+    if (ans.format === "decant" && hasDecant) score += 4;
+    if (ans.format === "ambos" && hasDecant) score += 1;
+    if (p.img) score += 1;
+    return score;
+  }
+
+  function renderQuizResults() {
+    const resEl = document.getElementById("quizResultContainer");
+    if (!resEl) return;
+    const fam = quizAnswers.family || "fresco";
+    const prof = QUIZ_PROFILES[fam] || QUIZ_PROFILES.fresco;
+
+    const candidates = Object.values(PRODUCTS_BY_SLUG)
+      .filter(p => !p.sinStock)
+      .map(p => ({ p, score: scoreProductForQuiz(p, quizAnswers) }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 4)
+      .map(x => x.p);
+
+    resEl.innerHTML = `
+      <div class="quiz-result-banner">
+        <span class="decants-eyebrow">✦ Tu resultado</span>
+        <h3>${prof.title}</h3>
+        <p>${prof.desc}</p>
+      </div>
+      <div class="quiz-recs-grid">
+        ${candidates.map((p, i) => {
+          const dec = DECANTS_CATALOG.find(d => d.brand === p.brand && d.name === p.name);
+          const thumb = p.img ? `<img src="${p.img}" alt="${p.name}">` : BOTTLE_ICON;
+          return `
+            <div class="quiz-rec-card${i === 0 ? " top-match" : ""}">
+              <div class="quiz-rec-head">
+                ${thumb}
+                <span class="quiz-match-tag">${i === 0 ? "★ Tu match ideal" : "Opción recomendada"}</span>
+              </div>
+              <div class="quiz-rec-body">
+                <div class="decant-brand-label">${p.brand}</div>
+                <div class="name">${p.name}</div>
+                ${priceBlockHTML(p)}
+                <div class="quiz-rec-actions">
+                  <a href="#producto/${p.slug}" class="quiz-rec-btn">Ver frasco</a>
+                  ${dec ? `<button type="button" class="quiz-rec-btn secondary quiz-add-decant" data-dslug="${dec.slug5}">Decant 5 ml (${pesoPrice(dec.p5)})</button>` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+      <div class="quiz-nav-row" style="margin-top:24px;">
+        <button type="button" class="quiz-back-step" id="quizRestartBtn">↺ Volver a hacer el test</button>
+        <a href="#decants" class="pv-decant-link">Ver todos los decants &rarr;</a>
+      </div>
+    `;
+  }
+
+  const quizCardEl = document.getElementById("quizCard");
+  if (quizCardEl) {
+    quizCardEl.addEventListener("click", (e) => {
+      const opt = e.target.closest(".quiz-opt-btn");
+      if (opt) {
+        const q = QUIZ_QUESTIONS[quizStep];
+        if (q) {
+          quizAnswers[q.id] = opt.dataset.val;
+          quizStep += 1;
+          renderQuizStep();
+        }
+        return;
+      }
+      if (e.target.id === "quizPrevStep") {
+        quizStep = Math.max(0, quizStep - 1);
+        renderQuizStep();
+        return;
+      }
+      if (e.target.id === "quizRestartBtn") {
+        quizStep = 0;
+        quizAnswers = {};
+        renderQuizStep();
+        return;
+      }
+      const addDec = e.target.closest(".quiz-add-decant");
+      if (addDec) {
+        addDecantToCart(addDec.dataset.dslug);
+        addDec.textContent = "✓ Sumado al pack";
+        setTimeout(() => { openCart(); }, 350);
+      }
+    });
+  }
+  const qvBack = document.getElementById("qvBack");
+  if (qvBack) qvBack.addEventListener("click", (e) => { e.preventDefault(); window.location.hash = ""; });
+
+  const _origRefreshUI = window.__IGRIS_REFRESH_UI;
+  window.__IGRIS_REFRESH_UI = function() {
+    if (typeof _origRefreshUI === "function") _origRefreshUI();
+    if (activeHomeFilter !== "all") applyHomeFilter(activeHomeFilter);
+    if (window.location.hash === "#quiz" && quizStep >= QUIZ_QUESTIONS.length) {
+      renderQuizResults();
+    }
+  };
+
   window.addEventListener("pageshow", playBrandIntro);
 </script>
 
