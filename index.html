@@ -3293,7 +3293,7 @@
 
 <script src="catalogo-01.js?v=20261211-decants-v2"></script>
 <script src="catalogo-02.js?v=20261211-decants-v2"></script>
-<script src="catalogo-sync.js?v=20270103-stage3-v2"></script>
+<script src="catalogo-sync.js?v=20270103-stage3-v3"></script>
 <script>
   /* =========================================================================
      GUÍA RÁPIDA — Marcas Populares y secciones por marca
@@ -4941,8 +4941,64 @@
     `;
   }
 
-  const HEAVY_SWEET_KWS = ["dulce", "avainillado", "vainilla", "caramelo", "praline", "cacao", "chocolate", "oud", "cuero", "tabaco", "calido especiado", "canela", "ambar", "bourbon", "ahumado", "licor", "ron", "whisky", "coñac", "miel", "toffee"];
+  const HEAVY_WARM_KWS = ["dulce", "avainillado", "vainilla", "caramelo", "praline", "cacao", "chocolate", "oud", "cuero", "tabaco", "calido especiado", "canela", "ambar", "bourbon", "ahumado", "licor", "ron", "whisky", "coñac", "miel", "toffee", "balsamico", "resina", "incienso"];
   const FRESH_LIGHT_KWS = ["citrico", "fresco", "acuatico", "ozonico", "marina", "limon", "pomelo", "bergamota", "menta", "verde", "toronja", "lima"];
+
+  // Clasificación unificada: misma fuente de verdad para la ficha del producto y para el filtro estricto del Quiz
+  function getProductProfileMeta(p) {
+    const accords = Array.isArray(p.accords) ? p.accords : [];
+    const top2 = normalizeSearch(accords.slice(0, 2).join(" "));
+    const top3 = normalizeSearch(accords.slice(0, 3).join(" "));
+    const summary = normalizeSearch(p.summary || "");
+    const name = normalizeSearch(p.name || "");
+    const allTxt = normalizeSearch([
+      ...accords,
+      ...(p.notes ? [...(p.notes.top || []), ...(p.notes.heart || []), ...(p.notes.base || [])] : []),
+      p.summary || "",
+      p.name || ""
+    ].join(" "));
+
+    const isHeavyDom = HEAVY_WARM_KWS.some(k => top2.includes(normalizeSearch(k))) ||
+      ["asad", "khamrah", "bourbon", "oud", "tabaco", "cuero", "dukhan", "liquid brun", "eclaire"].some(k => name.includes(k));
+    const isFreshDom = FRESH_LIGHT_KWS.some(k => top2.includes(normalizeSearch(k))) ||
+      ["aqua", "ice", "dive", "pacific", "blue", "azul", "freeze", "malibu", "tropical", "limoni", "marine", "sport"].some(k => name.includes(k));
+
+    // 1. Clima (frio | calor | versatil)
+    let climate = "versatil";
+    if (isHeavyDom || summary.includes("invierno") || summary.includes("otono") || summary.includes("clima fresco") || summary.includes("dias frios") || summary.includes("frio")) {
+      climate = "frio";
+    } else if (isFreshDom || summary.includes("verano") || summary.includes("calor") || summary.includes("primavera") || top3.includes("acuatico") || top3.includes("citrico")) {
+      climate = "calor";
+    }
+
+    // 2. Ocasión (dia | noche | versatil)
+    let occasion = "versatil";
+    let occasionLabel = "Uso diario / Versátil";
+    if (climate === "frio" || summary.includes("noche") || summary.includes("salidas") || summary.includes("citas") || name.includes("night") || name.includes("nocturno") || name.includes("midnight")) {
+      occasion = "noche";
+      occasionLabel = climate === "frio" ? "Clima fresco / Noche" : "Noche y salidas";
+    } else if (climate === "calor") {
+      occasion = "dia";
+      occasionLabel = "Clima cálido / Día";
+    } else if (summary.includes("oficina") || summary.includes("diario")) {
+      occasion = "dia";
+      occasionLabel = "Día a día / Oficina";
+    }
+
+    // 3. Intensidad (suave | medio | fuerte)
+    let intensity = "medio";
+    let intensityLabel = "Equilibrada";
+    const isStrong = ["elixir", "intense", "extradose", "oud", "bourbon", "ahumado", "cuero", "asad", "khamrah"].some(k => name.includes(k) || top2.includes(k));
+    if (isStrong || climate === "frio") {
+      intensity = "fuerte";
+      intensityLabel = "Intensa";
+    } else if (isFreshDom || top2.includes("floral") || top2.includes("atalcado")) {
+      intensity = "suave";
+      intensityLabel = "Fresca / Media";
+    }
+
+    return { climate, occasion, occasionLabel, intensity, intensityLabel, isHeavyDom, isFreshDom, accords, allTxt };
+  }
 
   function accordMatchesList(accords, kws) {
     if (!Array.isArray(accords)) return 0;
@@ -4950,9 +5006,9 @@
     accords.forEach((acc, idx) => {
       const a = normalizeSearch(acc);
       if (kws.some(kw => a.includes(normalizeSearch(kw)))) {
-        if (idx === 0) pts += 8;
-        else if (idx === 1) pts += 5;
-        else if (idx === 2) pts += 2;
+        if (idx === 0) pts += 10;
+        else if (idx === 1) pts += 6;
+        else if (idx === 2) pts += 3;
         else pts += 1;
       }
     });
@@ -4968,64 +5024,58 @@
     return h >>> 0;
   }
 
+  // Etapa 1 del Quiz: filtro estricto por ocasión/clima según la ficha del perfume
+  function passesStrictQuizFilter(p, ans) {
+    const meta = getProductProfileMeta(p);
+    if (ans.occasion === "calor") {
+      // Si dice clima fresco/frío o es pesado/cálido, NUNCA entra en días de calor
+      if (meta.climate === "frio" || meta.isHeavyDom) return false;
+      return meta.climate === "calor" || meta.isFreshDom || meta.climate === "versatil";
+    }
+    if (ans.occasion === "frio") {
+      // En clima fresco/invierno no entran los puramente ligeros de calor
+      if (meta.climate === "calor" && !meta.isHeavyDom) return false;
+      return true;
+    }
+    if (ans.occasion === "dia") {
+      // En oficina/día a día se descartan los pesados/nocturnos intensos
+      if (meta.climate === "frio" && meta.intensity === "fuerte") return false;
+      return true;
+    }
+    if (ans.occasion === "noche") {
+      // En noche se descartan los puramente cítricos/acuáticos suaves de calor
+      if (meta.climate === "calor" && meta.intensity === "suave") return false;
+      return true;
+    }
+    return true;
+  }
+
+  // Etapa 2 del Quiz: entre los que SÍ corresponden por clima/ocasión, compiten por notas, familia, intensidad y formato
   function scoreProductForQuiz(p, ans) {
     let score = 0;
+    const meta = getProductProfileMeta(p);
     const g = detectProductGender(p);
     if (ans.gender === "masculino" && g === "masculino") score += 2;
     if (ans.gender === "femenino" && g === "femenino") score += 2;
     if (g === "unisex") score += 1;
 
-    const accords = Array.isArray(p.accords) ? p.accords : [];
-    const top2Norm = normalizeSearch(accords.slice(0, 2).join(" ") + " " + (p.name || ""));
-    const fullTxt = normalizeSearch([
-      ...accords,
-      ...(p.notes ? [...(p.notes.top || []), ...(p.notes.heart || []), ...(p.notes.base || [])] : []),
-      p.summary || "",
-      p.name || ""
-    ].join(" "));
+    // Afinidad exacta de clima/ocasión
+    if (ans.occasion === "calor" && meta.climate === "calor") score += 6;
+    if (ans.occasion === "frio" && meta.climate === "frio") score += 6;
+    if (ans.occasion === "noche" && meta.occasion === "noche") score += 5;
+    if (ans.occasion === "dia" && (meta.occasion === "dia" || meta.occasion === "versatil")) score += 5;
 
-    // 1. Puntaje principal ponderado por posición de acordes (los 2 primeros mandan)
+    // Competencia principal por notas y acordes de la familia elegida
     const famKws = FAMILY_KEYWORDS[ans.family] || [];
-    const accPts = accordMatchesList(accords, famKws);
-    if (accPts > 0) {
-      score += accPts;
-    } else if (productMatchesFamily(p, ans.family)) {
-      score += 2; // solo notas/descripción, mucho menos peso que acorde dominante
-    }
+    const accPts = accordMatchesList(meta.accords, famKws);
+    if (accPts > 0) score += accPts;
+    else if (productMatchesFamily(p, ans.family)) score += 3;
 
-    // 2. Penalizaciones por contradicción de perfil (evita ej. Asad Bourbon en Fresco/Oficina/Suave)
-    const isHeavyDominant = HEAVY_SWEET_KWS.some(k => top2Norm.includes(normalizeSearch(k)));
-    const isFreshDominant = FRESH_LIGHT_KWS.some(k => top2Norm.includes(normalizeSearch(k)));
+    // Intensidad
+    if (ans.intensity === meta.intensity) score += 4;
+    else if (ans.intensity === "medio") score += 1;
 
-    if (ans.family === "fresco" && isHeavyDominant) score -= 9;
-    if ((ans.family === "dulce" || ans.family === "amaderado") && isFreshDominant && accPts === 0) score -= 5;
-
-    // 3. Ocasión
-    if (ans.occasion === "calor") {
-      if (isFreshDominant || fullTxt.includes("verano") || fullTxt.includes("acuatic")) score += 4;
-      if (isHeavyDominant) score -= 5;
-    } else if (ans.occasion === "frio") {
-      if (isHeavyDominant || fullTxt.includes("invierno") || fullTxt.includes("calid")) score += 4;
-      if (isFreshDominant && !isHeavyDominant) score -= 3;
-    } else if (ans.occasion === "noche") {
-      if (isHeavyDominant || fullTxt.includes("noche") || fullTxt.includes("salidas") || fullTxt.includes("elixir")) score += 3;
-    } else if (ans.occasion === "dia") {
-      if (isFreshDominant || fullTxt.includes("diario") || fullTxt.includes("oficina") || fullTxt.includes("versatil")) score += 3;
-      if (top2Norm.includes("oud") || top2Norm.includes("bourbon") || top2Norm.includes("cuero") || top2Norm.includes("tabaco")) score -= 4;
-    }
-
-    // 4. Intensidad
-    const isStrong = ["elixir", "intense", "oud", "bourbon", "ahumado", "cuero", "extradose"].some(k => fullTxt.includes(k));
-    if (ans.intensity === "fuerte") {
-      if (isStrong || isHeavyDominant) score += 3;
-    } else if (ans.intensity === "suave") {
-      if (isFreshDominant || top2Norm.includes("floral") || top2Norm.includes("atalcado")) score += 3;
-      if (isStrong || isHeavyDominant) score -= 5;
-    } else if (ans.intensity === "medio") {
-      score += 1;
-    }
-
-    // 5. Formato (decant suma un plus moderado sin tapar la afinidad olfativa)
+    // Formato
     const hasDecant = DECANTS_CATALOG.some(d => d.brand === p.brand && d.name === p.name);
     if (ans.format === "decant" && hasDecant) score += 2;
     if (ans.format === "ambos" && hasDecant) score += 1;
@@ -5040,8 +5090,8 @@
     const fam = quizAnswers.family || "fresco";
     const prof = QUIZ_PROFILES[fam] || QUIZ_PROFILES.fresco;
 
-    // Evalúa TODOS los perfumes en stock del catálogo completo
-    const eligible = Object.values(PRODUCTS_BY_SLUG).filter(p => {
+    // 1. Filtra por stock y género (unisex entra en ambos)
+    const byStockAndGender = Object.values(PRODUCTS_BY_SLUG).filter(p => {
       if (p.sinStock) return false;
       const g = detectProductGender(p);
       if (quizAnswers.gender === "masculino") return g === "masculino" || g === "unisex";
@@ -5049,8 +5099,20 @@
       return true;
     });
 
+    // 2. Filtro estricto por clima/ocasión de la ficha
+    let pool = byStockAndGender.filter(p => passesStrictQuizFilter(p, quizAnswers));
+    // Respaldo solo si hubiera menos de 3 en una combinación muy extrema (sin romper nunca calor vs frío)
+    if (pool.length < 3) {
+      pool = byStockAndGender.filter(p => {
+        const m = getProductProfileMeta(p);
+        if (quizAnswers.occasion === "calor" && (m.climate === "frio" || m.isHeavyDom)) return false;
+        return true;
+      });
+    }
+
+    // 3. Entre los elegibles, compiten por notas/acordes y salen solo los 3 mejores
     const ansKey = JSON.stringify(quizAnswers);
-    const candidates = eligible
+    const candidates = pool
       .map(p => ({ p, score: scoreProductForQuiz(p, quizAnswers), tie: stableTieHash(ansKey + "|" + p.slug) }))
       .sort((a, b) => (b.score - a.score) || (a.tie - b.tie))
       .slice(0, 3)
@@ -5158,23 +5220,14 @@
   function renderProductQuickSpecs(product) {
     const el = document.getElementById("pvQuickSpecs");
     if (!el || !product) return;
+    const meta = getProductProfileMeta(product);
     const pills = [];
     if (product.accords && product.accords.length) {
       const top2 = product.accords.slice(0, 2).map(a => a.charAt(0).toUpperCase() + a.slice(1)).join(" · ");
       pills.push({ label: "Perfil", val: top2 });
     }
-    const txt = normalizeSearch(`${(product.accords || []).join(" ")} ${product.summary || ""} ${product.name || ""}`);
-    let occasion = "Uso diario / Versátil";
-    if (txt.includes("noche") || txt.includes("salidas") || txt.includes("elixir")) occasion = "Noche y salidas";
-    else if (txt.includes("verano") || txt.includes("calor") || txt.includes("acuatic")) occasion = "Clima cálido / Día";
-    else if (txt.includes("invierno") || txt.includes("frio") || txt.includes("calid")) occasion = "Clima fresco / Noche";
-    pills.push({ label: "Ocasión", val: occasion });
-
-    let intensity = "Equilibrada";
-    if (txt.includes("elixir") || txt.includes("intense") || txt.includes("oud") || txt.includes("ambar")) intensity = "Intensa";
-    else if (txt.includes("fresco") || txt.includes("citric") || txt.includes("acuatic")) intensity = "Fresca / Media";
-    pills.push({ label: "Estela", val: intensity });
-
+    pills.push({ label: "Ocasión", val: meta.occasionLabel });
+    pills.push({ label: "Estela", val: meta.intensityLabel });
     pills.push({ label: "Presentación", val: `${product.ml || 100} ml` });
 
     el.innerHTML = pills.map(it =>
