@@ -3293,7 +3293,7 @@
 
 <script src="catalogo-01.js?v=20261211-decants-v2"></script>
 <script src="catalogo-02.js?v=20261211-decants-v2"></script>
-<script src="catalogo-sync.js?v=20270103-stage3-v3"></script>
+<script src="catalogo-sync.js?v=20270103-stage3-v4"></script>
 <script>
   /* =========================================================================
      GUÍA RÁPIDA — Marcas Populares y secciones por marca
@@ -5110,13 +5110,42 @@
       });
     }
 
-    // 3. Entre los elegibles, compiten por notas/acordes y salen solo los 3 mejores
-    const ansKey = JSON.stringify(quizAnswers);
-    const candidates = pool
+    // 3. Entre los elegibles, compiten por notas/acordes y rotan automáticamente dentro del Top (hasta 9 mejores)
+    //    recordando en localStorage qué perfumes ya vio esta persona para que descubra nuevos en cada visita.
+    const QUIZ_SEEN_KEY = "igris_quiz_seen_v1";
+    const ansKey = [
+      quizAnswers.gender || "",
+      quizAnswers.occasion || "",
+      quizAnswers.family || "",
+      quizAnswers.intensity || "",
+      quizAnswers.format || ""
+    ].join("|");
+
+    const rankedTop = pool
       .map(p => ({ p, score: scoreProductForQuiz(p, quizAnswers), tie: stableTieHash(ansKey + "|" + p.slug) }))
       .sort((a, b) => (b.score - a.score) || (a.tie - b.tie))
-      .slice(0, 3)
+      .slice(0, 9)
       .map(x => x.p);
+
+    let seenMap = {};
+    try {
+      seenMap = JSON.parse(localStorage.getItem(QUIZ_SEEN_KEY) || "{}") || {};
+    } catch (e) { seenMap = {}; }
+
+    let seenForKey = Array.isArray(seenMap[ansKey]) ? seenMap[ansKey] : [];
+    let unseen = rankedTop.filter(p => !seenForKey.includes(p.slug));
+
+    // Si ya vio casi todos los del Top de este perfil, reinicia la vuelta
+    if (unseen.length < Math.min(3, rankedTop.length)) {
+      seenForKey = [];
+      unseen = rankedTop.slice();
+    }
+
+    const candidates = unseen.slice(0, 3);
+    seenMap[ansKey] = seenForKey.concat(candidates.map(p => p.slug));
+    try {
+      localStorage.setItem(QUIZ_SEEN_KEY, JSON.stringify(seenMap));
+    } catch (e) {}
 
     resEl.innerHTML = `
       <div class="quiz-result-banner">
