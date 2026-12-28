@@ -3293,7 +3293,7 @@
 
 <script src="catalogo-01.js?v=20261211-decants-v2"></script>
 <script src="catalogo-02.js?v=20261211-decants-v2"></script>
-<script src="catalogo-sync.js?v=20270103-stage3"></script>
+<script src="catalogo-sync.js?v=20270103-stage3-v2"></script>
 <script>
   /* =========================================================================
      GUÍA RÁPIDA — Marcas Populares y secciones por marca
@@ -4685,7 +4685,7 @@
      ETAPA 2: FILTROS RÁPIDOS + COMPLETÁ TU PACK + QUIZ OLFATIVO
      ========================================================================= */
   const FAMILY_KEYWORDS = {
-    fresco: ["citrico", "cítrico", "fresco", "acuatico", "acuático", "ozonico", "ozónico", "marina", "bergamota", "limon", "limón", "pomelo", "menta", "verde", "aromatico", "aromático"],
+    fresco: ["citrico", "cítrico", "fresco", "acuatico", "acuático", "ozonico", "ozónico", "marina", "bergamota", "limon", "limón", "pomelo", "menta", "verde", "toronja", "lima"],
     dulce: ["dulce", "avainillado", "vainilla", "caramelo", "praline", "praliné", "cacao", "chocolate", "miel", "gourmand", "azucar", "azúcar", "toffee", "crema", "coco"],
     amaderado: ["amaderado", "oud", "cuero", "ahumado", "tabaco", "especiado", "calido especiado", "cálido especiado", "ambar", "ámbar", "pachuli", "pachulí", "cedro", "sandalo", "sándalo", "canela", "cardamomo"],
     floral: ["floral", "rosa", "rosas", "jazmin", "jazmín", "afrutado", "afrutados", "frutal", "peonia", "peonía", "lichi", "manzana", "durazno", "frambuesa", "cereza", "atalcado", "almizclado"]
@@ -4941,6 +4941,33 @@
     `;
   }
 
+  const HEAVY_SWEET_KWS = ["dulce", "avainillado", "vainilla", "caramelo", "praline", "cacao", "chocolate", "oud", "cuero", "tabaco", "calido especiado", "canela", "ambar", "bourbon", "ahumado", "licor", "ron", "whisky", "coñac", "miel", "toffee"];
+  const FRESH_LIGHT_KWS = ["citrico", "fresco", "acuatico", "ozonico", "marina", "limon", "pomelo", "bergamota", "menta", "verde", "toronja", "lima"];
+
+  function accordMatchesList(accords, kws) {
+    if (!Array.isArray(accords)) return 0;
+    let pts = 0;
+    accords.forEach((acc, idx) => {
+      const a = normalizeSearch(acc);
+      if (kws.some(kw => a.includes(normalizeSearch(kw)))) {
+        if (idx === 0) pts += 8;
+        else if (idx === 1) pts += 5;
+        else if (idx === 2) pts += 2;
+        else pts += 1;
+      }
+    });
+    return pts;
+  }
+
+  function stableTieHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
   function scoreProductForQuiz(p, ans) {
     let score = 0;
     const g = detectProductGender(p);
@@ -4948,23 +4975,62 @@
     if (ans.gender === "femenino" && g === "femenino") score += 2;
     if (g === "unisex") score += 1;
 
-    if (productMatchesFamily(p, ans.family)) score += 6;
-    const txt = normalizeSearch([
-      ...(p.accords || []),
+    const accords = Array.isArray(p.accords) ? p.accords : [];
+    const top2Norm = normalizeSearch(accords.slice(0, 2).join(" ") + " " + (p.name || ""));
+    const fullTxt = normalizeSearch([
+      ...accords,
       ...(p.notes ? [...(p.notes.top || []), ...(p.notes.heart || []), ...(p.notes.base || [])] : []),
       p.summary || "",
       p.name || ""
     ].join(" "));
-    if (ans.occasion === "calor" && (txt.includes("verano") || txt.includes("fresco") || txt.includes("citric") || txt.includes("acuatic"))) score += 3;
-    if (ans.occasion === "frio" && (txt.includes("invierno") || txt.includes("calid") || txt.includes("vainilla") || txt.includes("especi") || txt.includes("ambar"))) score += 3;
-    if (ans.occasion === "noche" && (txt.includes("noche") || txt.includes("salidas") || txt.includes("intenso") || txt.includes("elixir") || txt.includes("dulce"))) score += 3;
-    if (ans.occasion === "dia" && (txt.includes("diario") || txt.includes("oficina") || txt.includes("versatil") || txt.includes("fresco"))) score += 3;
-    if (ans.intensity === "fuerte" && (txt.includes("elixir") || txt.includes("intense") || txt.includes("oud") || txt.includes("ambar") || txt.includes("especi"))) score += 2;
-    if (ans.intensity === "suave" && (txt.includes("fresco") || txt.includes("limpio") || txt.includes("floral") || txt.includes("citric"))) score += 2;
+
+    // 1. Puntaje principal ponderado por posición de acordes (los 2 primeros mandan)
+    const famKws = FAMILY_KEYWORDS[ans.family] || [];
+    const accPts = accordMatchesList(accords, famKws);
+    if (accPts > 0) {
+      score += accPts;
+    } else if (productMatchesFamily(p, ans.family)) {
+      score += 2; // solo notas/descripción, mucho menos peso que acorde dominante
+    }
+
+    // 2. Penalizaciones por contradicción de perfil (evita ej. Asad Bourbon en Fresco/Oficina/Suave)
+    const isHeavyDominant = HEAVY_SWEET_KWS.some(k => top2Norm.includes(normalizeSearch(k)));
+    const isFreshDominant = FRESH_LIGHT_KWS.some(k => top2Norm.includes(normalizeSearch(k)));
+
+    if (ans.family === "fresco" && isHeavyDominant) score -= 9;
+    if ((ans.family === "dulce" || ans.family === "amaderado") && isFreshDominant && accPts === 0) score -= 5;
+
+    // 3. Ocasión
+    if (ans.occasion === "calor") {
+      if (isFreshDominant || fullTxt.includes("verano") || fullTxt.includes("acuatic")) score += 4;
+      if (isHeavyDominant) score -= 5;
+    } else if (ans.occasion === "frio") {
+      if (isHeavyDominant || fullTxt.includes("invierno") || fullTxt.includes("calid")) score += 4;
+      if (isFreshDominant && !isHeavyDominant) score -= 3;
+    } else if (ans.occasion === "noche") {
+      if (isHeavyDominant || fullTxt.includes("noche") || fullTxt.includes("salidas") || fullTxt.includes("elixir")) score += 3;
+    } else if (ans.occasion === "dia") {
+      if (isFreshDominant || fullTxt.includes("diario") || fullTxt.includes("oficina") || fullTxt.includes("versatil")) score += 3;
+      if (top2Norm.includes("oud") || top2Norm.includes("bourbon") || top2Norm.includes("cuero") || top2Norm.includes("tabaco")) score -= 4;
+    }
+
+    // 4. Intensidad
+    const isStrong = ["elixir", "intense", "oud", "bourbon", "ahumado", "cuero", "extradose"].some(k => fullTxt.includes(k));
+    if (ans.intensity === "fuerte") {
+      if (isStrong || isHeavyDominant) score += 3;
+    } else if (ans.intensity === "suave") {
+      if (isFreshDominant || top2Norm.includes("floral") || top2Norm.includes("atalcado")) score += 3;
+      if (isStrong || isHeavyDominant) score -= 5;
+    } else if (ans.intensity === "medio") {
+      score += 1;
+    }
+
+    // 5. Formato (decant suma un plus moderado sin tapar la afinidad olfativa)
     const hasDecant = DECANTS_CATALOG.some(d => d.brand === p.brand && d.name === p.name);
-    if (ans.format === "decant" && hasDecant) score += 3;
+    if (ans.format === "decant" && hasDecant) score += 2;
     if (ans.format === "ambos" && hasDecant) score += 1;
     if (p.img) score += 1;
+
     return score;
   }
 
@@ -4983,9 +5049,10 @@
       return true;
     });
 
+    const ansKey = JSON.stringify(quizAnswers);
     const candidates = eligible
-      .map(p => ({ p, score: scoreProductForQuiz(p, quizAnswers) }))
-      .sort((a, b) => (b.score - a.score) || a.p.name.localeCompare(b.p.name, "es"))
+      .map(p => ({ p, score: scoreProductForQuiz(p, quizAnswers), tie: stableTieHash(ansKey + "|" + p.slug) }))
+      .sort((a, b) => (b.score - a.score) || (a.tie - b.tie))
       .slice(0, 3)
       .map(x => x.p);
 
